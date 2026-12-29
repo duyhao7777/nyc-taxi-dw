@@ -9,7 +9,7 @@ blocks:
   language: python
   name: run_master_etl
   retry_config: null
-  status: updated
+  status: failed
   timeout: null
   type: data_loader
   upstream_blocks: []
@@ -40,5 +40,5 @@ type: python
 uuid: master_etl
 variables:
   period_key: auto
-variables_dir: /home/src/mage_data/mage_etl
+variables_dir: C:\Users\Admin/.mage_data\mage_etl
 widgets: []
