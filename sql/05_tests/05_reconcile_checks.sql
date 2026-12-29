@@ -68,3 +68,18 @@ IF OBJECT_ID(N'stg.yellow_trip') IS NOT NULL AND OBJECT_ID(N'dds.fact_trip') IS 
 SELECT * FROM @r ORDER BY check_name;
 GO
 SELECT COUNT(*) FROM stg.taxi_zone
+
+USE NYCTaxi_DW;
+GO
+SELECT 
+    source_file AS [Tep nguon],
+    COUNT_BIG(CASE WHEN tbl = 'valid' THEN 1 END) AS [Hop le (stg.yellow_trip)],
+    COUNT_BIG(CASE WHEN tbl = 'reject' THEN 1 END) AS [Reject (stg.yellow_trip_reject)],
+    COUNT_BIG(*) AS [Tong so dong],
+    CAST(ROUND(COUNT_BIG(CASE WHEN tbl = 'reject' THEN 1 END) * 100.0 / COUNT_BIG(*), 2) AS DECIMAL(5,2)) AS [Ty le Reject (%)]
+FROM (
+    SELECT source_file, 'valid' AS tbl FROM stg.yellow_trip
+    UNION ALL
+    SELECT source_file, 'reject' AS tbl FROM stg.yellow_trip_reject
+) AS t
+GROUP BY source_file;
