@@ -26,11 +26,14 @@ ORDER BY batch_id DESC;
 -- ===== B. Doi chieu voi so lieu profiling (batch thanh cong moi nhat cua tung thang) =====
 -- read_equals_file : so dong doc = so dong trong tep Parquet (2024-01: 2,964,624; 2025-01: 3,475,226)
 -- balanced         : read = loaded + rejected
--- rejects_ge_min   : so dong bi loai phai >= so dong vi pham quy tac lon nhat
---                    (2024-01: trip_distance <= 0 = 60,371; 2025-01: fare_amount < 0 = 144,118)
+-- rejects_ge_min   : so dong bi loai phai >= so dong vi pham quy tac tien am (chinh sach TC28 giu distance<=0/NULL)
 ;WITH exp AS (
-    SELECT * FROM (VALUES (N'2024-01', 2964624, 60371),
-                          (N'2025-01', 3475226, 144118)) v(period_key, total_rows, min_rejects)
+    SELECT * FROM (VALUES (N'2024-01', 2964624, 38000),
+                          (N'2024-05', 3723833, 0),
+                          (N'2024-06', 3539193, 0),
+                          (N'2025-01', 3475226, 144118),
+                          (N'2025-05', 4591845, 0),
+                          (N'2025-06', 4322960, 0)) v(period_key, total_rows, min_rejects)
 ), b AS (
     SELECT *, ROW_NUMBER() OVER (PARTITION BY period_key ORDER BY batch_id DESC) AS rn
     FROM meta.etl_batch
@@ -48,16 +51,43 @@ LEFT JOIN b ON b.period_key = e.period_key AND b.rn = 1;
 SELECT (SELECT COUNT_BIG(*) FROM stg.yellow_trip)        AS stg_rows,
        (SELECT COUNT_BIG(*) FROM stg.yellow_trip_reject) AS reject_rows;
 
--- ===== D. Khong con dong vi pham quy tac trong stg.yellow_trip (tat ca phai = 0) =====
+-- ===== D. Khong con dong vi pham quy tac G9 trong stg.yellow_trip (tat ca phai = 0) =====
+-- Luu y TC28: trip_distance <= 0 hoac NULL duoc GIU lai trong Staging (map vao Invalid o DDS).
 SELECT
     SUM(CASE WHEN dropoff_datetime <= pickup_datetime THEN 1 ELSE 0 END)                       AS dropoff_le_pickup,
     SUM(CASE WHEN DATEDIFF(SECOND, pickup_datetime, dropoff_datetime) > 86400 THEN 1 ELSE 0 END) AS over_24h,
     SUM(CASE WHEN fare_amount < 0 THEN 1 ELSE 0 END)                                           AS fare_negative,
     SUM(CASE WHEN total_amount < 0 THEN 1 ELSE 0 END)                                          AS total_negative,
     SUM(CASE WHEN total_amount > 1000 THEN 1 ELSE 0 END)                                       AS total_gt_1000,
-    SUM(CASE WHEN trip_distance IS NULL OR trip_distance <= 0 THEN 1 ELSE 0 END)               AS distance_bad,
     SUM(CASE WHEN pickup_datetime IS NULL OR dropoff_datetime IS NULL THEN 1 ELSE 0 END)       AS null_datetime
 FROM stg.yellow_trip;
+
+-- ===== D2. TC28: thong ke chuyen co trip_distance <= 0 / NULL / > 100 duoc giu lai =====
+SELECT
+    source_file,
+    SUM(CASE WHEN trip_distance IS NULL THEN 1 ELSE 0 END) AS dist_null,
+    SUM(CASE WHEN trip_distance = 0 THEN 1 ELSE 0 END)     AS dist_zero,
+    SUM(CASE WHEN trip_distance < 0 THEN 1 ELSE 0 END)     AS dist_neg,
+    SUM(CASE WHEN trip_distance > 100 THEN 1 ELSE 0 END)   AS dist_gt_100
+FROM stg.yellow_trip
+GROUP BY source_file
+ORDER BY source_file;
+
+-- ===== D3. TC27: kiem tra khong con dong nghiep vu trung hoan toan (ky vong: 0 dong) =====
+SELECT source_file, COUNT_BIG(*) AS duplicate_groups
+FROM (
+    SELECT source_file, vendor_id, pickup_datetime, dropoff_datetime, passenger_count, trip_distance,
+           rate_code_id, store_and_fwd_flag, pu_location_id, do_location_id, payment_type,
+           fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge,
+           total_amount, congestion_surcharge, airport_fee, cbd_congestion_fee
+    FROM stg.yellow_trip
+    GROUP BY source_file, vendor_id, pickup_datetime, dropoff_datetime, passenger_count, trip_distance,
+             rate_code_id, store_and_fwd_flag, pu_location_id, do_location_id, payment_type,
+             fare_amount, extra, mta_tax, tip_amount, tolls_amount, improvement_surcharge,
+             total_amount, congestion_surcharge, airport_fee, cbd_congestion_fee
+    HAVING COUNT_BIG(*) > 1
+) d
+GROUP BY source_file;
 
 -- ===== E. Dong khong duoc loai nham: nhom null passenger_count (Flex Fare) phai con giu lai =====
 -- 2024-01 co 140,162 dong null (2025-01: 540,149) trong tep goc; sau khi loai dong loi khac,

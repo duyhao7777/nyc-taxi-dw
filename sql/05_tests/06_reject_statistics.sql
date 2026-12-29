@@ -64,7 +64,7 @@ SELECT
     [Quy tac vi pham],
     COUNT_BIG(*) AS [So ban ghi vi pham]
 FROM (
-    SELECT 'Quang duong <= 0 (DISTANCE_LE_ZERO)' AS [Quy tac vi pham] FROM stg.yellow_trip_reject WHERE reject_reason LIKE '%DISTANCE_LE_ZERO%'
+    SELECT 'Dong trung hoan toan (DUPLICATE_ROW - TC27)' AS [Quy tac vi pham] FROM stg.yellow_trip_reject WHERE reject_reason LIKE '%DUPLICATE_ROW%'
     UNION ALL
     SELECT 'Gio tra truoc/bang gio don (DROPOFF_LE_PICKUP)' FROM stg.yellow_trip_reject WHERE reject_reason LIKE '%DROPOFF_LE_PICKUP%'
     UNION ALL
@@ -80,6 +80,32 @@ FROM (
 ) AS rules
 GROUP BY [Quy tac vi pham]
 ORDER BY [So ban ghi vi pham] DESC;
+
+-- 4b. THONG KE TC28: CHUYEN DISTANCE <= 0 / NULL / > 100 DUOC GIU O STAGING (KHONG REJECT)
+SELECT
+    source_file AS [Tep nguon],
+    SUM(CASE WHEN trip_distance IS NULL THEN 1 ELSE 0 END) AS [distance NULL],
+    SUM(CASE WHEN trip_distance <= 0 THEN 1 ELSE 0 END)    AS [distance <= 0],
+    SUM(CASE WHEN trip_distance > 100 THEN 1 ELSE 0 END)   AS [distance > 100],
+    SUM(CASE WHEN trip_distance IS NULL OR trip_distance <= 0 OR trip_distance > 100 THEN 1 ELSE 0 END) AS [Tong vao Invalid (DDS)]
+FROM stg.yellow_trip
+GROUP BY source_file
+ORDER BY source_file;
+
+-- 4c. KIEM CHUNG TY LE REJECT THEO HINH THUC THANH TOAN (VD: payment_type = 0 Flex Fare)
+SELECT
+    COALESCE(CAST(payment_type AS VARCHAR(10)), 'NULL') AS [payment_type],
+    COUNT_BIG(CASE WHEN tbl = 'valid' THEN 1 END) AS [Hop le],
+    COUNT_BIG(CASE WHEN tbl = 'reject' THEN 1 END) AS [Reject],
+    COUNT_BIG(*) AS [Tong],
+    CAST(ROUND(COUNT_BIG(CASE WHEN tbl = 'reject' THEN 1 END) * 100.0 / NULLIF(COUNT_BIG(*), 0), 2) AS DECIMAL(5,2)) AS [Ty le Reject (%)]
+FROM (
+    SELECT payment_type, 'valid' AS tbl FROM stg.yellow_trip
+    UNION ALL
+    SELECT payment_type, 'reject' AS tbl FROM stg.yellow_trip_reject
+) p
+GROUP BY payment_type
+ORDER BY [Tong] DESC;
 
 -- 5. XEM MAU 10 DONG BI REJECT
 SELECT TOP 10

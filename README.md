@@ -216,21 +216,21 @@ Lệnh này chỉ đóng gói các tệp đã commit nên không kèm dữ liệ
 - **`stg.yellow_trip_reject`**: Chứa toàn bộ các bản ghi vi phạm quy tắc làm sạch.
   - Cấu trúc tương tự bảng chính nhưng bổ sung cột `reject_reason VARCHAR(255)` để lưu chi tiết các mã lỗi vi phạm và `rejected_at` phục vụ kiểm toán dữ liệu.
 
-### 10.2. Quy tắc làm sạch dữ liệu (Mục I.4 & Quyết định G9)
+### 10.2. Quy tắc làm sạch dữ liệu (Mục I.4, G9, TC27 & TC28)
 
-Theo code hiện tại, các bản ghi vi phạm một trong các điều kiện sau sẽ được tự động chuyển sang bảng `stg.yellow_trip_reject`:
+Theo code hiện tại (đã cập nhật theo quyết định GĐ3), các bản ghi vi phạm một trong các điều kiện sau sẽ được tự động chuyển sang bảng `stg.yellow_trip_reject`:
 
 | Mã lỗi (`reject_reason`) | Điều kiện vi phạm | Ý nghĩa nghiệp vụ |
 |---|---|---|
 | `DROPOFF_LE_PICKUP` | `dropoff_datetime <= pickup_datetime` | Thời điểm trả trước hoặc bằng thời điểm đón |
 | `DURATION_EXCEEDS_24H` | `(dropoff - pickup) > 24 giờ` | Thời lượng chuyến đi kéo dài bất thường |
-| `DISTANCE_LE_ZERO` | `trip_distance <= 0` hoặc `NULL` | Quãng đường di chuyển bằng 0 hoặc âm |
 | `NEGATIVE_FARE` | `fare_amount < 0` | Tiền cước bị âm (giao dịch hoàn tiền hoặc lỗi hệ thống) |
 | `INVALID_TOTAL_AMOUNT` | `total_amount < 0` hoặc `> 1000` | Tổng tiền âm hoặc vượt quá ngưỡng hợp lý (1.000 USD) |
 | `OUT_OF_PERIOD` | `pickup_datetime` ngoài tháng nạp | Bản ghi lạc kỳ (ví dụ file 2024-01 nhưng thời gian đón ở 2023) |
 | `INVALID_DATETIME` | `pickup_datetime` hoặc `dropoff_datetime` bị `NULL` | Không thể xác định mốc thời gian của chuyến đi |
+| `DUPLICATE_ROW` | Trùng hoàn toàn 20 cột nghiệp vụ (TC27) | Dòng trùng lặp trong cùng tệp tháng (khử trùng xuyên suốt ranh giới chunk) |
 
-*Lưu ý:* Quy tắc `DISTANCE_LE_ZERO` khác GĐ1 (giữ chuyến và gán Invalid); chưa khử trùng nghiệp vụ hoàn toàn theo G9. Xem `docs/Doi_chieu_GD1_repo.md`. Nếu một dòng vi phạm nhiều lỗi đồng thời, các mã lỗi sẽ được kết hợp bằng dấu `;` (ví dụ: `DISTANCE_LE_ZERO;NEGATIVE_FARE`).
+*Lưu ý:* Theo quyết định **TC28**, chuyến đi có `trip_distance <= 0` hoặc `NULL` **không còn bị reject ở Staging** mà được giữ lại để DDS ánh xạ vào nhóm `Invalid` của `dds.dim_distance_band`. Nếu một dòng vi phạm nhiều lỗi đồng thời, các mã lỗi sẽ được kết hợp bằng dấu `;` (ví dụ: `NEGATIVE_FARE;INVALID_TOTAL_AMOUNT`).
 
 ### 10.3. Pipeline nạp Trip (`mage_etl/pipelines/load_yellow_trip`)
 
