@@ -5,11 +5,12 @@ Nguoi phu trach: Hieu
 Chuc nang:
 1. Doc tung tep Parquet theo tung khoi nho (chunk_size: 100.000 dong) de khong tran RAM.
 2. Chuan hoa ten cot snake_case va kieu du lieu thong nhat cho moi nam.
-3. Kiem tra quy tac lam sach G9:
+3. Kiem tra quy tac lam sach (G9 va muc I.4):
    - dropoff_datetime <= pickup_datetime -> REJECT
    - duration > 24h -> REJECT
    - pickup_datetime nam ngoai ky nap -> REJECT
    - fare_amount < 0 hoac total_amount < 0 hoac total_amount > 1000 -> REJECT
+   - trip_distance <= 0 hoac NULL -> REJECT (DISTANCE_LE_ZERO)
    - datetime NULL hoac khong hop le -> REJECT
 4. Nap ban ghi hop le vao stg.yellow_trip.
 5. Nap ban ghi vi pham vao stg.yellow_trip_reject kem ma loi reject_reason.

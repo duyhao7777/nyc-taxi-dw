@@ -14,7 +14,7 @@
 
 Hệ thống thiết kế hai bảng chuyên biệt trong schema `stg`:
 * **`stg.yellow_trip` (Dữ liệu hợp lệ):**
-  * *Tối ưu kiểu dữ liệu:* Dùng `DECIMAL(10,2)` (5 bytes) thay vì `DECIMAL(18,2)` (9 bytes) cho 11 cột tiền tệ và cự ly, giúp **tiết kiệm 44 bytes/dòng (~280 MB bộ nhớ)** trên gần 6,5 triệu bản ghi.
+  * *Kiểu dữ liệu số thực tiền tệ:* Dùng `DECIMAL(10,2)` cho 11 cột tiền tệ và cự ly để thống nhất độ chính xác 2 chữ số thập phân. Lưu ý: trong SQL Server, cả `DECIMAL(10,2)` và `DECIMAL(18,2)` đều thuộc nhóm precision 10–19 nên **đều chiếm 9 bytes/cột** (không giảm dung lượng lưu trữ so với `DECIMAL(18,2)`).
   * *Thích ứng Schema (Schema Evolution):* Các phụ phí mới (`congestion_surcharge`, `airport_fee`, `cbd_congestion_fee`) được đặt `DEFAULT 0.0`, tự động bù giá trị khi nạp các năm cũ chưa có trường này.
   * *Khóa và chỉ mục:* Tạo khóa tự tăng `stg_trip_id BIGINT IDENTITY(1,1)` và non-clustered index trên `(batch_id)`, `(pickup_datetime)`.
 * **`stg.yellow_trip_reject` (Lưu vết kiểm toán lỗi):** Giữ nguyên cấu trúc chuyến đi vi phạm, bổ sung cột `reject_reason VARCHAR(255)` lưu mã lỗi và `rejected_at DATETIME2`.
@@ -44,9 +44,9 @@ flowchart TD
     K -- "Hết" --> L["Ghi Metadata: end_batch()<br>mark_period_loaded(Success)"]
 ```
 
-1. **Đọc theo khối (100.000 dòng):** Dùng `pyarrow.parquet.ParquetFile.iter_batches(batch_size=100_000)` giúp kiểm soát RAM luôn dưới 150 MB, tránh hoàn toàn lỗi tràn bộ nhớ.
-2. **Chuẩn hóa & Làm sạch:** Đổi tên sang `snake_case`, ép kiểu số nguyên nullable (`Int16`, `Int32`), đánh giá quy tắc G9 bằng vector hóa pandas/numpy.
-3. **Nạp phân luồng:** Nạp đồng thời dòng hợp lệ vào `stg.yellow_trip` và dòng lỗi vào `stg.yellow_trip_reject` qua cơ chế bulk insert `fast_executemany` ($\sim 25.000$ dòng/giây).
+1. **Đọc theo khối (100.000 dòng):** Dùng `pyarrow.parquet.ParquetFile.iter_batches(batch_size=100_000)` để giảm áp lực RAM và tránh nạp toàn bộ tệp cùng lúc; mức sử dụng bộ nhớ thực tế phụ thuộc môi trường và dữ liệu.
+2. **Chuẩn hóa & Làm sạch:** Đổi tên sang `snake_case`, ép kiểu số nguyên nullable (`Int16`, `Int32`), đánh giá các quy tắc làm sạch bằng vector hóa pandas/numpy.
+3. **Nạp phân luồng:** Nạp đồng thời dòng hợp lệ vào `stg.yellow_trip` và dòng lỗi vào `stg.yellow_trip_reject` qua cơ chế bulk insert `fast_executemany` (theo kết quả kiểm thử tích hợp ở `docs/Test_Plan_Huy.md`, thời gian nạp Staging khoảng 252–328 giây/kỳ trên môi trường Docker `azure-sql-edge`).
 4. **Metadata & Idempotency:** Ghi nhận `rows_read, rows_loaded, rows_rejected` vào `meta.etl_batch`. Tự động bỏ qua tệp đã nạp thành công qua hàm `is_period_loaded()`.
 
 ---
@@ -59,24 +59,31 @@ Các lỗi vi phạm được gắn mã độc lập; bản ghi phạm nhiều l
 |---|---|---|---|
 | `DROPOFF_LE_PICKUP` | `dropoff <= pickup` | Giờ trả trước hoặc bằng giờ đón | Lỗi đồng hồ GPS hoặc tài xế hủy cuốc ngay khi vừa mở. |
 | `DURATION_EXCEEDS_24H` | `(dropoff - pickup) > 24h` | Thời lượng chuyến đi phi thực tế | Taxi nội thành kéo dài nhiều ngày do quên tắt đồng hồ tính cước. |
-| `DISTANCE_LE_ZERO` | `trip_distance <= 0` hoặc `NULL` | Cự ly di chuyển bằng 0 hoặc âm | Chiếm tỷ trọng lớn nhất do lỗi công-tơ-mét không đo được hành trình. |
+| `DISTANCE_LE_ZERO` | `trip_distance <= 0` hoặc `NULL` | Cự ly di chuyển bằng 0 hoặc âm | Lỗi công-tơ-mét không đo được hành trình hoặc chuyến hủy sớm (khác biệt GĐ1 — xem lưu ý bên dưới). |
 | `NEGATIVE_FARE` | `fare_amount < 0` | Tiền cước âm | Xuất hiện ở các giao dịch hoàn tiền, tranh chấp hoặc điều chỉnh. |
 | `INVALID_TOTAL_AMOUNT` | `total_amount < 0` hoặc `> 1000` | Tổng tiền âm hoặc vượt ngưỡng 1.000$ | Ngưỡng 1.000$ theo quyết định G9; vượt ngưỡng là do nhập sai. |
 | `OUT_OF_PERIOD` | `pickup` ngoài tháng nạp | Lạc kỳ thu thập dữ liệu | File 2024-01 chứa các cuốc đón từ năm 2008, 2023. |
 | `INVALID_DATETIME` | `pickup` hoặc `dropoff` bị `NULL` | Thiếu mốc thời gian | Không đủ khóa ngoại để ánh xạ vào `Dim_Date` và `Dim_Time`. |
 
-*(Các trường hợp số khách lạ $0, >6$ hoặc cự ly $>100$ dặm không bị reject mà được giữ lại để gán Unknown/Invalid ở tầng DDS theo quyết định G3, G5).*
+*(Lưu ý đối chiếu GĐ1 — các mục GAP cần nhóm thống nhất trong `docs/Test_Plan_Huy.md`:*
+* ***TC27 (GAP):*** *Code hiện tại chưa thực hiện khử trùng bản ghi nghiệp vụ hoàn toàn (deduplication) theo GĐ1/G9.*
+* ***TC28 (GAP):*** *Code hiện tại đang reject `trip_distance <= 0` hoặc `NULL` ở Staging (`DISTANCE_LE_ZERO`), trong khi thiết kế GĐ1/G3 giữ lại chuyến và gán nhóm `Invalid` trong `dds.dim_distance_band`. Nếu nhóm thống nhất đổi chính sách thì cần nạp lại dữ liệu và cập nhật số liệu.*
+* *Các trường hợp số khách lạ $0, >6$ hoặc cự ly $>100$ dặm không bị reject mà được giữ lại để gán Unknown/Invalid ở tầng DDS theo quyết định G3, G5).*
 
 ---
 
 ### 2.5. Số liệu Đã Kiểm chứng và Đánh giá Chất lượng Nguồn
 
 #### 2.5.1. Số liệu thực tế sau khi nạp (từ `06_reject_statistics.sql`)
+Trong phạm vi hai tháng `2024-01` và `2025-01` của mục này:
+
 | Tháng | Số dòng đọc | Dòng nạp (hợp lệ) | Dòng bị loại | Tỷ lệ loại |
 |:---:|:---:|:---:|:---:|:---:|
 | **2024-01** | 2.964.624 | 2.869.967 | 94.657 | **3,19%** |
 | **2025-01** | 3.475.226 | 3.253.069 | 222.157 | **6,39%** |
 | **TỔNG** | **6.439.850** | **6.123.036** | **316.814** | **4,92%** |
+
+*(Ghi chú: Ở phiên kiểm thử tích hợp chính thức của nhóm trong `docs/Test_Plan_Huy.md`, hệ thống nạp thêm tháng `2024-02` — đọc 3.007.526, hợp lệ 2.901.778, loại 105.748 (3,52%) — nâng tổng 3 kỳ lên 9.447.376 dòng đọc, 9.024.814 dòng hợp lệ, 422.562 dòng loại (4,47%) và đạt 48/48 PASS trên SQL 08).*
 
 #### 2.5.2. Nhận xét về chất lượng nguồn dữ liệu
 * **Biến động tỷ lệ lỗi:** Tỷ lệ loại ở tháng `2025-01` (6,39%) cao gấp đôi `2024-01` (3,19%), chủ yếu do sự gia tăng đột biến của các chuyến có quãng đường bằng 0 (`DISTANCE_LE_ZERO`) và các giao dịch cước âm/hủy cuốc đầu năm 2025.
