@@ -19,3 +19,13 @@ mage_etl/.variables/
 mage_etl/mage_data/
 .mage_data/
 mage_data/
+
+.vs/
+bin/
+obj/
+*.suo
+*.user
+*.smproj.user
+*.abf
+*.jhu
+Model.bim_*.settings
