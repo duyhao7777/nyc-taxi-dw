@@ -79,7 +79,7 @@ Mở SSMS, kết nối vào máy, chạy lần lượt (mỗi file bấm Execute
 python scripts/download_data.py
 ```
 
-Mặc định tải tháng 2024-01 và 2025-01, kèm `taxi_zone_lookup.csv`. Tải thêm tháng khác: `python scripts/download_data.py --months 2024-01 2024-02 2025-01`. Nếu tải tự động lỗi, tải tay từ trang TLC Trip Record Data và đặt file vào `data/source/`.
+Mặc định tải tháng 2024-01 và 2025-01, kèm `taxi_zone_lookup.csv`. Tải đủ **6 kỳ chính thức** (commit `a779329`): `python scripts/download_data.py --months 2024-01 2024-05 2024-06 2025-01 2025-05 2025-06`. Nếu tải tự động lỗi, tải tay từ trang TLC Trip Record Data và đặt file vào `data/source/`.
 
 ### 3.6. Đặt biến môi trường
 
@@ -117,7 +117,7 @@ Mở http://localhost:6790. Góc trên trái phải hiện `mage_etl`. Nếu tra
 | `load_taxi_zones` | Nạp 265 khu vực vào `stg.taxi_zone` | Hảo | Xong |
 | `load_yellow_trip` | Parquet → `stg.yellow_trip` & `stg.yellow_trip_reject` | Hiệu | Xong |
 | Nạp Dim và Fact | Staging → `dds.*` | Cường | Xong — **8 Dimension + `dds.fact_trip`** theo GĐ1 (11 khoá ngoại, đủ measure) |
-| `master_etl` | Zones → Staging → Dim → Fact → đối soát | Huy | Đã tích hợp; kiểm thử ba kỳ và Scheduler thành công |
+| `master_etl` | Zones → Staging → Dim → Fact → đối soát | Huy | Đã tích hợp; kiểm thử đủ **6 kỳ chính thức** (`TC27`/`TC28`, 119/119 PASS) và Scheduler thành công |
 
 Cập nhật bảng này khi hoàn thành.
 
@@ -258,7 +258,7 @@ Theo code hiện tại (đã cập nhật theo quyết định GĐ3), các bản
 
 ### 11.1. Phạm vi và điều kiện
 
-Master điều phối Zones → Trip Staging/Reject → Dim Location → Fact → đối soát. Dim Date và 7 Dimension còn lại được tạo bằng SQL trước khi chạy (lịch 2015–2026; `sql/03_dds/03_dds_tables.sql` tạo đủ **8 Dimension + Fact** theo GĐ1, idempotent nên chạy lại nhiều lần được). Phạm vi ưu tiên là file có PU/DO LocationID từ khoảng 2015; mới kiểm thử thực tế ba kỳ 2024-01, 2024-02, 2025-01.
+Master điều phối Zones → Trip Staging/Reject → Dim Location → Fact → đối soát. Dim Date và 7 Dimension còn lại được tạo bằng SQL trước khi chạy (lịch 2015–2026; `sql/03_dds/03_dds_tables.sql` tạo đủ **8 Dimension + Fact** theo GĐ1, idempotent nên chạy lại nhiều lần được). Phạm vi chính thức đã nghiệm thu là **6 kỳ (`2024-01`, `2024-05`, `2024-06`, `2025-01`, `2025-05`, `2025-06`) — commit `a779329`** *(kỳ `2024-02` chỉ thuộc đợt kiểm thử GĐ2 trước đây)*.
 
 Trước khi chạy, hoàn thành mục 3, kiểm tra `Ket noi OK`, đủ các bảng và file nguồn. Ví dụ đặt đường dẫn theo repo hiện tại:
 
@@ -286,17 +286,13 @@ Tổng dung lượng file `ROWS` không được vượt 10.240 MB trên Express
 
 ```powershell
 python -m unittest discover -s tests -v
-python scripts/run_master_etl.py --months 2025-01
-# Chạy lại để kiểm tra skip và đối soát
-python scripts/run_master_etl.py --months 2025-01
-# Mở rộng từng kỳ sau khi kiểm tra dung lượng
-python scripts/run_master_etl.py --months 2024-01
-python scripts/run_master_etl.py --months 2024-02
+# Nạp đủ 6 kỳ chính thức (TC27/TC28)
+python scripts/run_master_etl.py --months 2024-01 2024-05 2024-06 2025-01 2025-05 2025-06
+# Chạy lại chế độ auto để kiểm tra idempotency (skipped: 6)
+python scripts/run_master_etl.py --auto
 ```
 
-Master kiểm tra metadata và bỏ qua kỳ đã Success; không tự tải thêm file TLC. Không chạy song song pipeline thành phần khi master đang hoạt động. Không xóa log lịch sử để xử lý lỗi. Có thể chạy chế độ tự phát hiện kỳ chưa nạp bằng `python scripts/run_master_etl.py --auto`.
-
-**Phạm vi mở rộng cho MR2 (chưa kiểm thử):** 2025-05 và 2025-06 nhằm chuẩn bị dữ liệu so sánh tháng 5–6 cùng năm. Không tính hai kỳ này vào kết quả 36/36 PASS của ba kỳ gốc. Nếu đủ dung lượng, tạm tắt lịch Mage và kiểm tra không có run đang chạy, sao chép từng file đã tải vào `DATA_DIR` (hoặc tải bằng `python scripts/download_data.py --months 2025-05`, sau đó tương tự cho 2025-06 nếu DATA_DIR là `data/source`). Chạy `python scripts/run_master_etl.py --auto` với file tháng 5 mới để kiểm thử TC20; chạy SQL 08 với `@k = '2025-05'`. Kiểm tra lại dung lượng trước khi bổ sung tháng 6 rồi chạy `python scripts/run_master_etl.py --months 2025-06` và SQL 08 cho tháng 6. Khôi phục lịch sau khi hoàn tất. Xem mục F của Test Plan. Không bắt buộc mở rộng dữ liệu trong môi trường Express nếu chưa đủ dung lượng; nhóm cần thống nhất phạm vi nộp và môi trường cho MR2.
+Master kiểm tra metadata và bỏ qua kỳ đã Success; không tự tải thêm file TLC. Không chạy song song pipeline thành phần khi master đang hoạt động. Không xóa log lịch sử để xử lý lỗi. Lưu ý dung lượng sau khi nạp đủ 6 kỳ (`NYCTaxi_DW.mdf` ~11,27 GB) vượt ngưỡng 10 GB của SQL Server Express nên cần chạy trên SQL Server Developer Edition.
 
 ### 11.3. Chạy bằng Mage và đặt lịch
 
@@ -314,15 +310,18 @@ Save changes → kiểm tra biến → Enable trigger. Dùng Run@once để th�
 
 ### 11.4. Kiểm thử và kết quả xác nhận
 
-Chạy `sql/05_tests/08_master_period_checks.sql` trong SSMS hoặc VS Code SQL, đổi `DECLARE @k CHAR(7)` lần lượt sang ba kỳ. Kết quả thực nghiệm 17–18/11/2026:
+Chạy `sql/05_tests/08_master_period_checks.sql` trong SSMS hoặc VS Code SQL, đổi `DECLARE @k CHAR(7)` lần lượt sang 6 kỳ. Kết quả thực nghiệm ngày **30/12/2026** (`Phạm vi: 6 kỳ (2024-01, 2024-05, 2024-06, 2025-01, 2025-05, 2025-06) — commit a779329`):
 
-| Kỳ | Source | Valid/Fact | Reject | Doanh thu USD | SQL 08 |
-|---|---:|---:|---:|---:|---|
-| 2024-01 | 2.964.624 | 2.869.967 | 94.657 | 78.474.541,40 | 12/12 PASS |
-| 2024-02 | 3.007.526 | 2.901.778 | 105.748 | 79.036.753,37 | 12/12 PASS |
-| 2025-01 | 3.475.226 | 3.253.069 | 222.157 | 87.235.063,20 | 12/12 PASS |
-| **Tổng** | **9.447.376** | **9.024.814** | **422.562** | **244.746.357,97** | **36/36 PASS** |
+| Kỳ | Source | Valid/Fact | Reject | Trùng (`TC27`) | `Invalid` (`TC28`) | Doanh thu USD | SQL 08 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 2024-01 | 2.964.624 | 2.926.157 | 38.467 | 0 | 56.245 | 80.297.643,19 | 18/18 PASS |
+| 2024-05 | 3.723.833 | 3.662.499 | 61.334 | 0 | 44.383 | 106.569.640,54 | 18/18 PASS |
+| 2024-06 | 3.539.193 | 3.476.070 | 63.123 | 0 | 47.495 | 100.117.093,73 | 18/18 PASS |
+| 2025-01 | 3.475.226 | 3.328.705 | 146.521 | 0 | 75.772 | 89.420.985,46 | 18/18 PASS |
+| 2025-05 | 4.591.845 | 4.201.731 | 390.114 | 0 | 108.564 | 123.311.950,17 | 18/18 PASS |
+| 2025-06 | 4.322.960 | 3.978.291 | 344.669 | 0 | 108.053 | 117.563.335,72 | 18/18 PASS |
+| **Tổng** | **22.617.681** | **21.573.453** | **1.044.228** | **0** | **440.512** | **617.280.648,81** | **108/108 PASS** |
 
-Unit test 2/2 PASS; Mage manual Run ID 1 Done, auto Run ID 2 Done, Scheduler Run ID 5 Done sau khi sửa lỗi thiếu tham số. Đã kiểm tra cơ chế skip tháng 2025-01; cần bổ sung đối soát cuối toàn kho, kiểm thử retry, thiếu file, auto với tháng mới và các GAP GĐ1. Không coi 38 lượt SQL/unit test là 25/25 test case PASS.
+Tổng hợp 3 bộ kiểm thử chính thức: **119/119 lượt PASS** (`108/108` SQL 08 + `8/8` SQL 05 + `3/3` Python unit test). Chạy lại `python scripts/run_master_etl.py --auto` xác nhận idempotency (`skipped: 6`). Các test âm nâng cao (`TC21`, `TC22`, `TC26`) vẫn giữ trạng thái `NOT RUN`. *(Số liệu 3 kỳ gồm `2024-02` trước đây chỉ thuộc đợt kiểm thử GĐ2.)*
 
 Tài liệu: [Test Plan](docs/Test_Plan_Huy.md), [Báo cáo phần Huy](docs/BaoCao_Phan_Huy.md).
