@@ -27,13 +27,14 @@ ORDER BY batch_id DESC;
 -- read_equals_file : so dong doc = so dong trong tep Parquet (2024-01: 2,964,624; 2025-01: 3,475,226)
 -- balanced         : read = loaded + rejected
 -- rejects_ge_min   : so dong bi loai phai >= so dong vi pham quy tac tien am (chinh sach TC28 giu distance<=0/NULL)
+-- Nguong thuc te NEGATIVE_FARE 6 ky (2024-01, 2024-05, 2024-06, 2025-01, 2025-05, 2025-06 — commit a779329):
 ;WITH exp AS (
-    SELECT * FROM (VALUES (N'2024-01', 2964624, 38000),
-                          (N'2024-05', 3723833, 0),
-                          (N'2024-06', 3539193, 0),
+    SELECT * FROM (VALUES (N'2024-01', 2964624, 37448),
+                          (N'2024-05', 3723833, 59947),
+                          (N'2024-06', 3539193, 61665),
                           (N'2025-01', 3475226, 144118),
-                          (N'2025-05', 4591845, 0),
-                          (N'2025-06', 4322960, 0)) v(period_key, total_rows, min_rejects)
+                          (N'2025-05', 4591845, 325266),
+                          (N'2025-06', 4322960, 275565)) v(period_key, total_rows, min_rejects)
 ), b AS (
     SELECT *, ROW_NUMBER() OVER (PARTITION BY period_key ORDER BY batch_id DESC) AS rn
     FROM meta.etl_batch

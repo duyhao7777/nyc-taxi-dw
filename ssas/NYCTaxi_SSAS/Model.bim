@@ -1,0 +1,795 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/127 0 0 1,1434;NYCTaxi_DW",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "127.0.0.1,1434",
+            "database": "NYCTaxi_DW"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "dds dim_date",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key"
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "full_date"
+          },
+          {
+            "name": "year_num",
+            "dataType": "int64",
+            "sourceColumn": "year_num"
+          },
+          {
+            "name": "quarter_num",
+            "dataType": "int64",
+            "sourceColumn": "quarter_num"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num"
+          },
+          {
+            "name": "day_num",
+            "dataType": "int64",
+            "sourceColumn": "day_num"
+          },
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_date = Source{[Schema=\"dds\",Item=\"dim_date\"]}[Data]",
+                "in",
+                "    dds_dim_date"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "levels": [
+              {
+                "name": "quarter_num",
+                "ordinal": 1,
+                "column": "quarter_num"
+              },
+              {
+                "name": "year_num",
+                "ordinal": 0,
+                "column": "year_num"
+              },
+              {
+                "name": "month_num",
+                "ordinal": 2,
+                "column": "month_num"
+              },
+              {
+                "name": "full_date",
+                "ordinal": 3,
+                "column": "full_date"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dds dim_distance_band",
+        "columns": [
+          {
+            "name": "distance_band_key",
+            "dataType": "int64",
+            "sourceColumn": "distance_band_key"
+          },
+          {
+            "name": "band_name",
+            "dataType": "string",
+            "sourceColumn": "band_name",
+            "sortByColumn": "band_order"
+          },
+          {
+            "name": "min_distance",
+            "dataType": "double",
+            "sourceColumn": "min_distance"
+          },
+          {
+            "name": "max_distance",
+            "dataType": "double",
+            "sourceColumn": "max_distance"
+          },
+          {
+            "name": "band_order",
+            "dataType": "int64",
+            "sourceColumn": "band_order"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_distance_band = Source{[Schema=\"dds\",Item=\"dim_distance_band\"]}[Data]",
+                "in",
+                "    dds_dim_distance_band"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dds dim_location",
+        "columns": [
+          {
+            "name": "location_key",
+            "dataType": "int64",
+            "sourceColumn": "location_key"
+          },
+          {
+            "name": "location_id",
+            "dataType": "int64",
+            "sourceColumn": "location_id"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough"
+          },
+          {
+            "name": "zone",
+            "dataType": "string",
+            "sourceColumn": "zone"
+          },
+          {
+            "name": "service_zone",
+            "dataType": "string",
+            "sourceColumn": "service_zone"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_location = Source{[Schema=\"dds\",Item=\"dim_location\"]}[Data]",
+                "in",
+                "    dds_dim_location"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Location Hierarchy",
+            "levels": [
+              {
+                "name": "borough",
+                "ordinal": 0,
+                "column": "borough"
+              },
+              {
+                "name": "zone",
+                "ordinal": 1,
+                "column": "zone"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dds dim_passenger_group",
+        "columns": [
+          {
+            "name": "passenger_group_key",
+            "dataType": "int64",
+            "sourceColumn": "passenger_group_key"
+          },
+          {
+            "name": "group_name",
+            "dataType": "string",
+            "sourceColumn": "group_name",
+            "sortByColumn": "group_order"
+          },
+          {
+            "name": "min_passengers",
+            "dataType": "int64",
+            "sourceColumn": "min_passengers"
+          },
+          {
+            "name": "max_passengers",
+            "dataType": "int64",
+            "sourceColumn": "max_passengers"
+          },
+          {
+            "name": "group_order",
+            "dataType": "int64",
+            "sourceColumn": "group_order"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_passenger_group = Source{[Schema=\"dds\",Item=\"dim_passenger_group\"]}[Data]",
+                "in",
+                "    dds_dim_passenger_group"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dds dim_rate_code",
+        "columns": [
+          {
+            "name": "rate_code_key",
+            "dataType": "int64",
+            "sourceColumn": "rate_code_key"
+          },
+          {
+            "name": "rate_code_id",
+            "dataType": "int64",
+            "sourceColumn": "rate_code_id"
+          },
+          {
+            "name": "rate_code_name",
+            "dataType": "string",
+            "sourceColumn": "rate_code_name"
+          },
+          {
+            "name": "rate_code_description",
+            "dataType": "string",
+            "sourceColumn": "rate_code_description"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_rate_code = Source{[Schema=\"dds\",Item=\"dim_rate_code\"]}[Data]",
+                "in",
+                "    dds_dim_rate_code"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dds dim_time",
+        "columns": [
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key"
+          },
+          {
+            "name": "hour_num",
+            "dataType": "int64",
+            "sourceColumn": "hour_num"
+          },
+          {
+            "name": "minute_num",
+            "dataType": "int64",
+            "sourceColumn": "minute_num"
+          },
+          {
+            "name": "time_band",
+            "dataType": "string",
+            "sourceColumn": "time_band",
+            "sortByColumn": "time_band_order"
+          },
+          {
+            "name": "time_band_order",
+            "dataType": "int64",
+            "sourceColumn": "time_band_order"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_time = Source{[Schema=\"dds\",Item=\"dim_time\"]}[Data]",
+                "in",
+                "    dds_dim_time"
+              ]
+            }
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Time Hierarchy",
+            "levels": [
+              {
+                "name": "time_band",
+                "ordinal": 0,
+                "column": "time_band"
+              },
+              {
+                "name": "hour_num",
+                "ordinal": 1,
+                "column": "hour_num"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dds dim_vendor",
+        "columns": [
+          {
+            "name": "vendor_key",
+            "dataType": "int64",
+            "sourceColumn": "vendor_key"
+          },
+          {
+            "name": "vendor_code",
+            "dataType": "int64",
+            "sourceColumn": "vendor_code"
+          },
+          {
+            "name": "vendor_name",
+            "dataType": "string",
+            "sourceColumn": "vendor_name"
+          },
+          {
+            "name": "vendor_note",
+            "dataType": "string",
+            "sourceColumn": "vendor_note"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_vendor = Source{[Schema=\"dds\",Item=\"dim_vendor\"]}[Data]",
+                "in",
+                "    dds_dim_vendor"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dds fact_trip",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "date_key"
+          },
+          {
+            "name": "dropoff_date_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "dropoff_date_key"
+          },
+          {
+            "name": "pu_location_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "pu_location_key"
+          },
+          {
+            "name": "do_location_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "do_location_key"
+          },
+          {
+            "name": "pickup_time_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "pickup_time_key"
+          },
+          {
+            "name": "dropoff_time_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "dropoff_time_key"
+          },
+          {
+            "name": "vendor_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "vendor_key"
+          },
+          {
+            "name": "payment_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "payment_key"
+          },
+          {
+            "name": "rate_code_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "rate_code_key"
+          },
+          {
+            "name": "passenger_group_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "passenger_group_key"
+          },
+          {
+            "name": "distance_band_key",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "distance_band_key"
+          },
+          {
+            "name": "trip_count",
+            "dataType": "int64",
+            "sourceColumn": "trip_count"
+          },
+          {
+            "name": "trip_duration",
+            "dataType": "int64",
+            "sourceColumn": "trip_duration"
+          },
+          {
+            "name": "passenger_count",
+            "dataType": "int64",
+            "sourceColumn": "passenger_count"
+          },
+          {
+            "name": "trip_distance",
+            "dataType": "double",
+            "sourceColumn": "trip_distance"
+          },
+          {
+            "name": "fare_amount",
+            "dataType": "double",
+            "sourceColumn": "fare_amount"
+          },
+          {
+            "name": "extra",
+            "dataType": "double",
+            "sourceColumn": "extra"
+          },
+          {
+            "name": "mta_tax",
+            "dataType": "double",
+            "sourceColumn": "mta_tax"
+          },
+          {
+            "name": "tip_amount",
+            "dataType": "double",
+            "sourceColumn": "tip_amount"
+          },
+          {
+            "name": "tolls_amount",
+            "dataType": "double",
+            "sourceColumn": "tolls_amount"
+          },
+          {
+            "name": "improvement_surcharge",
+            "dataType": "double",
+            "sourceColumn": "improvement_surcharge"
+          },
+          {
+            "name": "total_amount",
+            "dataType": "double",
+            "sourceColumn": "total_amount"
+          },
+          {
+            "name": "congestion_surcharge",
+            "dataType": "double",
+            "sourceColumn": "congestion_surcharge"
+          },
+          {
+            "name": "airport_fee",
+            "dataType": "double",
+            "sourceColumn": "airport_fee"
+          },
+          {
+            "name": "cbd_congestion_fee",
+            "dataType": "double",
+            "sourceColumn": "cbd_congestion_fee"
+          },
+          {
+            "name": "period_key",
+            "dataType": "string",
+            "sourceColumn": "period_key"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_fact_trip = Source{[Schema=\"dds\",Item=\"fact_trip\"]}[Data],",
+                "    #\"Removed Columns\" = Table.RemoveColumns(dds_fact_trip,{\"dds.dim_date(date_key)\", \"dds.dim_date(dropoff_date_key)\", \"dds.dim_distance_band\", \"dds.dim_location(do_location_key)\", \"dds.dim_location(pu_location_key)\", \"dds.dim_passenger_group\", \"dds.dim_payment_type\", \"dds.dim_rate_code\", \"dds.dim_time(dropoff_time_key)\", \"dds.dim_time(pickup_time_key)\", \"dds.dim_vendor\", \"batch_id\", \"fact_id\", \"stg_trip_id\", \"pickup_datetime\", \"dropoff_datetime\", \"vendor_id\", \"rate_code_id\", \"payment_type\"})",
+                "in",
+                "    #\"Removed Columns\""
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Trips",
+            "expression": " SUM('dds fact_trip'[trip_count])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Revenue",
+            "expression": " SUM('dds fact_trip'[total_amount])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Revenue per Trip",
+            "expression": " DIVIDE([Total Revenue], [Total Trips])",
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "annotations": [
+              {
+                "name": "Format",
+                "value": "<Format Format=\"Currency\" Accuracy=\"2\"><Currency LCID=\"1033\" DisplayName=\"$ English (United States)\" Symbol=\"$\" PositivePattern=\"0\" NegativePattern=\"0\" /></Format>"
+              }
+            ]
+          },
+          {
+            "name": "Avg Distance (Valid mi)",
+            "expression": " CALCULATE(AVERAGE('dds fact_trip'[trip_distance]), 'dds fact_trip'[trip_distance] > 0, 'dds fact_trip'[trip_distance] <= 100)",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Tip Rate % (Card)",
+            "expression": " VAR CardTips = CALCULATE(SUM('dds fact_trip'[tip_amount]), 'dds dim_payment_type'[payment_code] = 1, 'dds fact_trip'[fare_amount] > 0) VAR CardFare = CALCULATE(SUM('dds fact_trip'[fare_amount]), 'dds dim_payment_type'[payment_code] = 1, 'dds fact_trip'[fare_amount] > 0) RETURN DIVIDE(CardTips, CardFare)",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Avg Speed (mph)",
+            "expression": " VAR ValidTrips = FILTER('dds fact_trip', 'dds fact_trip'[trip_distance] > 0 && 'dds fact_trip'[trip_distance] <= 100 && 'dds fact_trip'[trip_duration] >= 1 && 'dds fact_trip'[trip_distance] * 60 <= 100 * 'dds fact_trip'[trip_duration]) RETURN CALCULATE(DIVIDE(SUM('dds fact_trip'[trip_distance]), SUM('dds fact_trip'[trip_duration]) / 60.0), ValidTrips)",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Dropoff Trips",
+            "expression": " CALCULATE([Total Trips], USERELATIONSHIP('dds fact_trip'[dropoff_date_key], 'dds dim_date'[date_key]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Dropoff Location Trips",
+            "expression": " CALCULATE([Total Trips], USERELATIONSHIP('dds fact_trip'[do_location_key], 'dds dim_location'[location_key]))",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Trips MoM %",
+            "expression": " IF(NOT ISINSCOPE('dds dim_date'[month_num]) || ISINSCOPE('dds dim_date'[full_date]), BLANK(), VAR CurrTrips = [Total Trips] VAR PrevTrips = CALCULATE([Total Trips], DATEADD('dds dim_date'[full_date], -1, MONTH)) RETURN IF(ISBLANK(CurrTrips) || ISBLANK(PrevTrips), BLANK(), DIVIDE(CurrTrips - PrevTrips, PrevTrips)))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Trips YoY %",
+            "expression": " IF(NOT (ISINSCOPE('dds dim_date'[year_num]) || ISINSCOPE('dds dim_date'[quarter_num]) || ISINSCOPE('dds dim_date'[month_num])) || ISINSCOPE('dds dim_date'[full_date]), BLANK(), VAR CurrTrips = [Total Trips] VAR PrevTrips = CALCULATE([Total Trips], DATEADD('dds dim_date'[full_date], -1, YEAR)) RETURN IF(ISBLANK(CurrTrips) || ISBLANK(PrevTrips), BLANK(), DIVIDE(CurrTrips - PrevTrips, PrevTrips)))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Revenue MoM %",
+            "expression": " IF(NOT ISINSCOPE('dds dim_date'[month_num]) || ISINSCOPE('dds dim_date'[full_date]), BLANK(), VAR CurrRev = [Total Revenue] VAR PrevRev = CALCULATE([Total Revenue], DATEADD('dds dim_date'[full_date], -1, MONTH)) RETURN IF(ISBLANK(CurrRev) || ISBLANK(PrevRev), BLANK(), DIVIDE(CurrRev - PrevRev, PrevRev)))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Revenue YoY %",
+            "expression": " IF(NOT (ISINSCOPE('dds dim_date'[year_num]) || ISINSCOPE('dds dim_date'[quarter_num]) || ISINSCOPE('dds dim_date'[month_num])) || ISINSCOPE('dds dim_date'[full_date]), BLANK(), VAR CurrRev = [Total Revenue] VAR PrevRev = CALCULATE([Total Revenue], DATEADD('dds dim_date'[full_date], -1, YEAR)) RETURN IF(ISBLANK(CurrRev) || ISBLANK(PrevRev), BLANK(), DIVIDE(CurrRev - PrevRev, PrevRev)))",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ]
+      },
+      {
+        "name": "dds dim_payment_type",
+        "columns": [
+          {
+            "name": "payment_key",
+            "dataType": "int64",
+            "sourceColumn": "payment_key"
+          },
+          {
+            "name": "payment_code",
+            "dataType": "int64",
+            "sourceColumn": "payment_code"
+          },
+          {
+            "name": "payment_name",
+            "dataType": "string",
+            "sourceColumn": "payment_name"
+          },
+          {
+            "name": "payment_description",
+            "dataType": "string",
+            "sourceColumn": "payment_description"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/127 0 0 1,1434;NYCTaxi_DW\",",
+                "    dds_dim_payment_type = Source{[Schema=\"dds\",Item=\"dim_payment_type\"]}[Data],",
+                "    #\"Removed Columns\" = Table.RemoveColumns(dds_dim_payment_type,{\"dds.fact_trip\"})",
+                "in",
+                "    #\"Removed Columns\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "a4c696e8-21fd-43dc-bbcd-44e3bed0caf2",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "dropoff_date_key",
+        "toTable": "dds dim_date",
+        "toColumn": "date_key",
+        "isActive": false
+      },
+      {
+        "name": "ea0fd582-77da-4d26-ad6a-3688730e18d5",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "do_location_key",
+        "toTable": "dds dim_location",
+        "toColumn": "location_key",
+        "isActive": false
+      },
+      {
+        "name": "2007a413-c526-4377-811e-2d8b47004407",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "dropoff_time_key",
+        "toTable": "dds dim_time",
+        "toColumn": "time_key",
+        "isActive": false
+      },
+      {
+        "name": "4bd94455-c57f-4671-ac4e-3ff15d447c8d",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "date_key",
+        "toTable": "dds dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "531c25c2-e9bc-4c27-9cd2-8bf57f98cbc2",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "distance_band_key",
+        "toTable": "dds dim_distance_band",
+        "toColumn": "distance_band_key"
+      },
+      {
+        "name": "381a9c7c-c452-4086-b3c3-1665be76739d",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "pu_location_key",
+        "toTable": "dds dim_location",
+        "toColumn": "location_key"
+      },
+      {
+        "name": "a5a3ae66-009e-4ca9-b08c-06bd12768c8f",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "passenger_group_key",
+        "toTable": "dds dim_passenger_group",
+        "toColumn": "passenger_group_key"
+      },
+      {
+        "name": "f45ac034-fe94-4747-b406-20646e350d97",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "rate_code_key",
+        "toTable": "dds dim_rate_code",
+        "toColumn": "rate_code_key"
+      },
+      {
+        "name": "b01dcdbf-83ad-4247-a594-24bec0427367",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "pickup_time_key",
+        "toTable": "dds dim_time",
+        "toColumn": "time_key"
+      },
+      {
+        "name": "aeeb6151-bd15-47f8-98b2-a615e554be16",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "vendor_key",
+        "toTable": "dds dim_vendor",
+        "toColumn": "vendor_key"
+      },
+      {
+        "name": "40f01c0b-e205-479a-9fb7-0f33f512e31f",
+        "fromTable": "dds fact_trip",
+        "fromColumn": "payment_key",
+        "toTable": "dds dim_payment_type",
+        "toColumn": "payment_key"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "700"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}
