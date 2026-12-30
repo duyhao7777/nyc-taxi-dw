@@ -1,0 +1,51 @@
+services:
+  sql-taxi:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql-taxi
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:?Thieu MSSQL_SA_PASSWORD trong file .env}"
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - mssql_taxi_data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "if [ -x /opt/mssql-tools18/bin/sqlcmd ]; then /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" -b -o /dev/null; else /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q \"SELECT 1\" -b -o /dev/null; fi",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  mage-taxi:
+    build:
+      context: .
+      dockerfile: Dockerfile.mage
+    image: nyc-taxi-mage:local
+    container_name: mage-taxi
+    restart: unless-stopped
+    depends_on:
+      sql-taxi:
+        condition: service_healthy
+    ports:
+      - "${MAGE_PORT:-6789}:6789"
+    volumes:
+      - .:/home/src
+    environment:
+      PYTHONPATH: /home/src
+      DATA_DIR: /home/src/data/source
+      DB_SERVER: sql-taxi
+      DB_NAME: "${DB_NAME:-NYCTaxi_DW}"
+      DB_DRIVER: "${DB_DRIVER:-ODBC Driver 18 for SQL Server}"
+      DB_USER: sa
+      DB_PASSWORD: "${MSSQL_SA_PASSWORD:?Thieu MSSQL_SA_PASSWORD trong file .env}"
+      CHUNK_SIZE: "${CHUNK_SIZE:-100000}"
+    command: mage start mage_etl
+
+volumes:
+  mssql_taxi_data:

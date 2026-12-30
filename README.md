@@ -30,9 +30,14 @@ mage_extras/       bản gốc của etl_common.py
 scripts/           tải dữ liệu, chạy Master ETL
 tests/             unit test Python của Master ETL
 docs/              báo cáo, mapping, sơ đồ
+docker-compose.yml dựng SQL Server Developer + Mage AI bằng Docker
+Dockerfile.mage    image Mage AI cài sẵn ODBC Driver 18 và thư viện Python
+.env.example       mẫu biến môi trường cho Docker (copy thành .env)
 ```
 
 ## 3. Cài đặt (làm một lần trên máy của mình)
+
+> **Khuyến nghị cho dữ liệu 2 năm (24 tháng):** Dùng **Docker (mục 12)** vì SQL Server Express bị giới hạn **10 GB** (trong khi dữ liệu 24 tháng thực tế chiếm ~**48,5 GB** cả dữ liệu lẫn log). Các bước 3.1–3.7 bên dưới dành cho chạy trực tiếp trên Windows với SQL Server Developer hoặc khi chỉ thử nghiệm ít tháng.
 
 ### 3.1. Phần mềm cần cài
 
@@ -326,3 +331,139 @@ Chạy `sql/05_tests/08_master_period_checks.sql` trong SSMS hoặc VS Code SQL,
 Unit test 2/2 PASS; Mage manual Run ID 1 Done, auto Run ID 2 Done, Scheduler Run ID 5 Done sau khi sửa lỗi thiếu tham số. Đã kiểm tra cơ chế skip tháng 2025-01; cần bổ sung đối soát cuối toàn kho, kiểm thử retry, thiếu file, auto với tháng mới và các GAP GĐ1. Không coi 38 lượt SQL/unit test là 25/25 test case PASS.
 
 Tài liệu: [Test Plan](docs/Test_Plan_Huy.md), [Báo cáo phần Huy](docs/BaoCao_Phan_Huy.md).
+
+---
+
+## 12. Chạy bằng Docker (khuyến nghị cho dữ liệu 2 năm / 24 tháng)
+
+### 12.1. Vì sao cần Docker (hoặc SQL Server Developer)?
+
+**SQL Server Express** giới hạn cứng **10 GB** cho file dữ liệu (`ROWS`). Kết quả chạy thực tế **24 tháng** (`yellow_trip` + `fact_trip`) trên Docker **SQL Server 2022 Developer Edition** (`MSSQL_PID=Developer`, miễn phí cho học tập/phát triển, **không giới hạn 10 GB**):
+
+| File DB (`sys.database_files`) | Loại | Dung lượng thực tế |
+|---|---|---:|
+| `NYCTaxi_DW` | `ROWS` | **44.552 MB (~43,5 GB)** |
+| `NYCTaxi_DW_log` | `LOG` | **5.128 MB (~5,0 GB)** |
+| **Tổng** | | **~48,5 GB** |
+
+Ngoài ra, chạy Mage AI bên trong container Linux (`/home/src/mage_etl`) giúp **tránh hoàn toàn lỗi `SyntaxError: unicodeescape`** trên Windows.
+
+### 12.2. Các file Docker đã chuẩn bị sẵn
+
+| File | Công dụng |
+|---|---|
+| `docker-compose.yml` | Dựng 2 container `sql-taxi` (SQL Server 2022 Developer, port `1433`) và `mage-taxi` (Mage AI, port `6789`), tự chờ SQL Server sẵn sàng (`healthcheck`). |
+| `Dockerfile.mage` | Image Mage AI cài sẵn **ODBC Driver 18 for SQL Server** và các thư viện trong `requirements.txt` (giữ nguyên phiên bản `mage-ai` gốc). |
+| `.env.example` | Mẫu cấu hình mật khẩu, port, tên DB; mỗi thành viên copy thành `.env` trên máy mình (`.env` đã nằm trong `.gitignore`, **không commit**). |
+| `.dockerignore` | Bỏ qua `data/`, `.venv/`, `*.parquet`, `*.bak` khi build image để build nhanh. |
+| `scripts/init_db.py` | Chạy tự động 5 file SQL tạo database, schema, bảng đúng thứ tự và kiểm tra kết nối `etl_common.py`. |
+
+### 12.3. Yêu cầu trước khi chạy
+
+1. Cài **Docker Desktop** (đã bật Linux containers / WSL2).
+2. Kiểm tra ổ đĩa chứa dữ liệu Docker: vào **Docker Desktop → Settings → Resources → Advanced → Disk image location**. Nếu ổ đang chọn (mặc định là `C:`) trống dưới **60–70 GB**, chuyển sang ổ còn trống nhiều hơn (ví dụ ổ `D:`) **trước khi nạp 24 tháng**.
+3. Clone/pull repo về ổ đĩa còn trống nhiều, tên đường dẫn ngắn (ví dụ `D:\dw-taxi`).
+
+### 12.4. Các bước chạy nhanh cho thành viên mới (PowerShell)
+
+**Bước 1 — Tạo file `.env` và đổi mật khẩu SQL Server:**
+
+```powershell
+cd D:\dw-taxi
+Copy-Item .env.example .env
+notepad .env
+```
+
+Sửa `MSSQL_SA_PASSWORD` thành mật khẩu đủ mạnh (có chữ hoa, chữ thường, số, ký tự đặc biệt). Lưu file rồi đóng.
+
+**Bước 2 — Dựng cả SQL Server + Mage AI bằng 1 lệnh:**
+
+```powershell
+docker compose up -d --build
+```
+
+Lần đầu sẽ mất vài phút để tải image và cài `msodbcsql18`. Kiểm tra trạng thái cho tới khi cả 2 container đều chạy (`sql-taxi` báo `healthy`):
+
+```powershell
+docker compose ps
+```
+
+**Bước 3 — Tạo database, schema, bảng và kiểm tra kết nối:**
+
+```powershell
+docker exec mage-taxi python /home/src/scripts/init_db.py
+```
+
+Cuối log phải thấy `Schemas: ['dds', 'meta', 'stg']` và `Ket noi OK`.
+
+**Bước 4 — Tải 24 tháng dữ liệu nguồn vào `data/source/`:**
+
+Ví dụ tải cặp năm **2024–2025** (24 tháng; đổi năm nếu đề yêu cầu khác). Script tự bỏ qua file đã tồn tại và tải kèm `taxi_zone_lookup.csv` + `taxi_zones.zip`:
+
+```powershell
+docker exec mage-taxi python /home/src/scripts/download_data.py --out /home/src/data/source --months `
+  2024-01 2024-02 2024-03 2024-04 2024-05 2024-06 `
+  2024-07 2024-08 2024-09 2024-10 2024-11 2024-12 `
+  2025-01 2025-02 2025-03 2025-04 2025-05 2025-06 `
+  2025-07 2025-08 2025-09 2025-10 2025-11 2025-12
+```
+
+*(Lưu ý: trước khi chạy `--auto`, kiểm tra `data/source/` chỉ chứa đúng 24 file `yellow_tripdata_YYYY-MM.parquet` cần nạp.)*
+
+**Bước 5 — Chạy Master ETL nạp 24 tháng (khuyến nghị CLI):**
+
+```powershell
+docker exec mage-taxi python -u /home/src/scripts/run_master_etl.py --auto
+```
+
+- Cờ `-u` giúp log Python hiện ra ngay trên PowerShell.
+- Pipeline chạy lần lượt từ tháng cũ nhất đến mới nhất, đọc chunk 100.000 dòng và **tự bỏ qua tháng đã `Success`** — nếu bị ngắt giữa chừng chỉ cần chạy lại đúng lệnh trên.
+- Giao diện Mage AI vẫn mở tại `http://localhost:6789` (pipeline `master_etl`).
+- Có thể test trước 1 tháng: `docker exec mage-taxi python -u /home/src/scripts/run_master_etl.py --months 2024-01`.
+
+**Bước 6 — Đối soát toàn kho và kiểm tra dung lượng:**
+
+```powershell
+docker exec mage-taxi python /home/src/scripts/run_sql_file.py /home/src/sql/05_tests/05_reconcile_checks.sql
+```
+
+Kết nối **SSMS** từ Windows vào SQL Server trong Docker:
+- **Server name:** `localhost,1433`
+- **Authentication:** `SQL Server Authentication`
+- **Login:** `sa` / **Password:** mật khẩu trong file `.env`
+
+```sql
+USE NYCTaxi_DW;
+SELECT dataset, COUNT(*) AS so_thang, SUM(CASE WHEN status='Success' THEN 1 ELSE 0 END) AS thanh_cong
+FROM meta.etl_load_control
+GROUP BY dataset;
+
+SELECT name, type_desc, size * 8.0 / 1024 AS SizeMB
+FROM sys.database_files;
+```
+
+### 12.5. Cách theo dõi tiến độ khi chạy ETL bằng CLI
+
+Chạy bằng CLI sẽ không hiển thị trạng thái block trên Mage UI. Theo dõi qua 2 chỗ:
+1. **Cửa sổ PowerShell** đang chạy lệnh (hiển thị tiến độ từng chunk `Loaded` / `Rejected` / `Dup` và dict đối soát khi xong mỗi tháng). Lúc nạp `dds.fact_trip`, terminal đứng im là bình thường vì đang chờ SQL Server chạy `INSERT`.
+2. **SSMS** (cửa sổ query mới):
+   ```sql
+   USE NYCTaxi_DW;
+   SELECT TOP 20 batch_id, period_key, target_table, status, start_time, end_time, rows_read, rows_loaded, rows_rejected
+   FROM meta.etl_batch
+   ORDER BY batch_id DESC;
+
+   SELECT TOP 10 * FROM meta.etl_error_log ORDER BY error_id DESC;
+   ```
+   Thứ tự `target_table` mỗi tháng: `stg.taxi_zone` → `stg.yellow_trip` → `dds.dim_location` → `dds.fact_trip`.
+3. Kiểm tra CPU/RAM container (tab PowerShell khác): `docker stats sql-taxi mage-taxi`.
+
+> **Lưu ý về RAM trên Docker Desktop:** Nếu thấy thanh `Container memory usage` gần chạm giới hạn (ví dụ `6.46GB / 7.45GB`), đó là **giới hạn RAM của WSL2** (SQL Server chủ động dùng RAM rảnh làm cache), **không phải giới hạn 10 GB database**. Đừng tắt ngang container khi `sql-taxi` vẫn đang dùng CPU.
+
+### 12.6. Quản lý container & lưu ý dữ liệu
+
+- **Tạm dừng (giữ nguyên dữ liệu):** `docker compose stop`
+- **Chạy lại:** `docker compose start`
+- **Cảnh báo:** **KHÔNG** chạy `docker compose down -v` nếu muốn giữ database (cờ `-v` sẽ xóa volume chứa toàn bộ 24 tháng dữ liệu).
+- **Chia sẻ database không cần nạp lại:** Một thành viên chạy xong 24 tháng có thể `BACKUP DATABASE NYCTaxi_DW` ra file `.bak` (file `.bak` đã được thêm vào `.gitignore`), gửi qua Drive/USB cho các bạn khác `RESTORE DATABASE` vào container `sql-taxi` (thường nhanh hơn nhiều so với nạp lại từ đầu).
+- **Máy đã tạo container `sql-taxi`/`mage-taxi` thủ công bằng `docker run` trước đó:** không cần chạy `docker compose up` đè lên (Compose dùng volume riêng có tiền tố tên thư mục). Giữ nguyên container cũ đang hoạt động nếu đã có sẵn dữ liệu 24 tháng, hoặc backup `.bak` trước khi chuyển sang Compose.

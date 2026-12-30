@@ -3,6 +3,7 @@ data/source/*
 !data/source/.gitkeep
 *.parquet
 *.zip
+*.bak
 *.pbix
 profiling_report.xlsx
 
