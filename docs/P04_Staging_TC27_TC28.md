@@ -2,9 +2,9 @@
 
 * **Hạng mục:** `P04` – Sửa ETL theo quyết định GĐ1 (`TC27`, `TC28`)
 * **Người chủ trì:** Nguyễn Phú Hiệu | **Phối hợp:** Huy (kiểm thử), Cường (xác minh nhóm `Invalid` ở DDS)
-* **Ngày cập nhật:** 29/12/2026 | **Hạn:** 31/12/2026
-* **Phạm vi dữ liệu (đã thống nhất lại):** **6 kỳ** – `2024-01`, `2024-05`, `2024-06`, `2025-01`, `2025-05`, `2025-06` (**22.617.681** dòng nguồn)
-* **Trạng thái:** Đã hoàn tất sửa code, cập nhật unit test (`3/3 PASS`), cập nhật SQL test/thống kê và dry-run Python trên cả 6 tệp Parquet thật. **Chờ reload trên SQL Server và lưu log SQL 08/05/06 để chốt PASS toàn diện.**
+* **Ngày cập nhật:** 31/12/2026 | **Hạn:** 31/12/2026
+* **Phạm vi dữ liệu đã nạp thực tế:** **24 tháng** – `2024-01` → `2025-12` (**89.892.322** dòng nguồn) trên Docker **SQL Server 2022 Developer Edition** + **Mage AI**
+* **Trạng thái:** **ĐÃ ĐẠT** trên dữ liệu thật 24 tháng (`06_reject_statistics.sql`, `07_review_staging_yellow_trip.sql` thành công, `48/48 Success` trong `meta.etl_load_control`, `0` lỗi G9 sót lại, `0` nhóm trùng sót lại, `5` dòng trùng bị loại đúng `DUPLICATE_ROW`). *(Còn lưu bổ sung log `05_reconcile_checks.sql` và `08_master_period_checks.sql` nếu nhóm cần đính kèm PDF.)*
 
 ---
 
@@ -13,9 +13,9 @@
 | Mã | Chính sách trước đây | Chính sách mới đã chốt (GĐ3 / GĐ1) | Cách xử lý trong ETL |
 |---|---|---|---|
 | **TC27** | Chưa khử trùng bản ghi nghiệp vụ hoàn toàn (chỉ skip nạp lặp theo tháng) | **Khử dòng trùng hoàn toàn** theo GĐ1/G9 | So khớp đủ **20 cột nghiệp vụ** (`BUSINESS_COLS`, loại trừ metadata) **trên toàn bộ tệp tháng** (kể cả trùng xuyên ranh giới chunk 100.000 dòng). Giữ bản ghi đầu tiên; đẩy bản ghi trùng vào `stg.yellow_trip_reject` với mã `DUPLICATE_ROW`. |
-| **TC28** | Reject các dòng `trip_distance <= 0` hoặc `NULL` ở Staging (`DISTANCE_LE_ZERO`) | **Giữ lại** trong Staging và ánh xạ vào nhóm **`Invalid`** ở DDS, không reject vì riêng khoảng cách | Bỏ quy tắc `DISTANCE_LE_ZERO` khỏi `process_chunk()`. Chỉ reject nếu vi phạm quy tắc G9 khác hoặc `DUPLICATE_ROW`. Phía DDS (`export_fact_trip.py`) đã có sẵn ánh xạ `NULL / <= 0 / > 100 → 'Invalid'`. |
+| **TC28** | Reject các dòng `trip_distance <= 0` hoặc `NULL` ở Staging (`DISTANCE_LE_ZERO`) | **Giữ lại** trong Staging và ánh xạ vào nhóm **`Invalid`** ở DDS, không reject vì riêng khoảng cách | Bỏ quy tắc `DISTANCE_LE_ZERO` khỏi `process_chunk()`. Chỉ reject nếu vi phạm quy tắc G9 khác hoặc `DUPLICATE_ROW`. Phía DDS (`export_fact_trip.py`) ánh xạ `NULL / <= 0 / > 100 → 'Invalid'`. |
 
-> **Lưu ý về cân bằng đối soát:** Việc đẩy dòng trùng (`TC27`) vào `stg.yellow_trip_reject` giúp bảo toàn nguyên tắc `rows_read = rows_loaded + rows_rejected` và giữ nguyên tính đúng đắn của `TC02`, `TC10`, `05_reconcile_checks.sql` và `reconcile()` trong `master_etl.py`. Nếu một dòng trùng đồng thời vi phạm quy tắc G9 khác, các mã lỗi được nối bằng dấu `;` (ví dụ: `NEGATIVE_FARE;DUPLICATE_ROW`).
+> **Lưu ý về cân bằng đối soát:** Đẩy dòng trùng (`TC27`) vào `stg.yellow_trip_reject` giúp bảo toàn `rows_read = rows_loaded + rows_rejected` và giữ đúng `TC02`, `TC10`, `05_reconcile_checks.sql` và `reconcile()` trong `master_etl.py`.
 
 ---
 
@@ -23,116 +23,82 @@
 
 | Tệp | Nội dung thay đổi |
 |---|---|
-| `mage_etl/data_loaders/load_yellow_trip_to_staging.py` | Bỏ rule `DISTANCE_LE_ZERO`; thêm `BUSINESS_COLS` (20 cột), hàm `_find_duplicates()` (khóa băm 128-bit từ 2 hàm `pd.util.hash_pandas_object` 64-bit độc lập, chuẩn hóa `-0.0 → 0.0` và làm tròn 2 chữ số thập phân); thêm tham số tùy chọn `seen_hashes=None` cho `process_chunk()` để khử trùng toàn file; ghi `TC27 dedup=<n>` vào `meta.etl_batch.message`. |
+| `mage_etl/data_loaders/load_yellow_trip_to_staging.py` | Bỏ rule `DISTANCE_LE_ZERO`; thêm `BUSINESS_COLS` (20 cột), `_find_duplicates()` (khóa băm 128-bit từ 2 hàm `pd.util.hash_pandas_object` 64-bit độc lập, chuẩn hóa `-0.0 → 0.0` và làm tròn 2 chữ số thập phân); thêm `seen_hashes=None` cho `process_chunk()` để khử trùng toàn file; ghi `TC27 dedup=<n>; TC28 keep distance<=0/NULL` vào `meta.etl_batch.message`. |
 | `mage_blocks/load_yellow_trip/load_yellow_trip_to_staging.py` | Đồng bộ bản sao trùng khớp byte với `mage_etl/` (SHA256: `19F6416897EB0E2456ED43C069826A8E0CCC89C130E456DB5D29701AF9A62CEA`). |
-| `tests/test_master_etl.py` | Cập nhật `test_quality` cho TC28 (`trip_distance = 0 / -0.5 / None / 101` vào `valid`; dòng 102 chỉ còn `NEGATIVE_FARE`). Thêm `test_dedup_within_and_across_chunks` kiểm tra trùng trong chunk, xuyên chunk, khác `batch_id`/`source_row_number`, `-0.0` vs `0.0`, và trùng dòng lỗi. |
-| `sql/05_tests/08_master_period_checks.sql` | Cập nhật `TC07` (bỏ điều kiện `trip_distance <= 0 / NULL`). Bổ sung `TC27` (`0` dòng trùng hoàn toàn trong `stg.yellow_trip`) và `TC28` (số dòng `distance <= 0 / NULL / > 100` ở Staging khớp số dòng nhóm `Invalid` ở DDS, và `0` reject `DISTANCE_LE_ZERO`). |
-| `sql/05_tests/07_review_staging_yellow_trip.sql` | Cập nhật bảng `exp` cho đủ 6 kỳ; bỏ `distance_bad` khỏi nhóm bắt buộc `= 0`, bổ sung mục `D2` (thống kê `distance` giữ lại) và `D3` (kiểm tra `0` nhóm trùng). |
-| `sql/05_tests/06_reject_statistics.sql` | Thay `DISTANCE_LE_ZERO` bằng `DUPLICATE_ROW`; bổ sung mục `4b` (thống kê nhóm `Invalid` TC28) và `4c` (tỷ lệ reject theo `payment_type`). |
-| `docs/BaoCao_Phan_Hieu.md` | Cập nhật theo phạm vi 6 kỳ, chính sách TC27/TC28, sửa nhận định về `DECIMAL(10,2)` và tỷ lệ reject `Flex Fare`. |
-| `README.md` | Cập nhật mục 10.2 theo quy tắc mới (TC27/TC28). |
+| `tests/test_master_etl.py` | Cập nhật `test_quality` cho TC28 và thêm `test_dedup_within_and_across_chunks` (trùng trong chunk, xuyên chunk, `-0.0` vs `0.0`, khác metadata, trùng dòng lỗi). |
+| `sql/05_tests/08_master_period_checks.sql` | Cập nhật `TC07`; bổ sung `TC27` (`0` trùng trong Staging) và `TC28` (`stg_inv = dds_inv`, `0` reject `DISTANCE_LE_ZERO`). |
+| `sql/05_tests/07_review_staging_yellow_trip.sql` | Cập nhật `exp` 6 kỳ đối chiếu; tách `D2` (thống kê `distance` giữ lại) và `D3` (kiểm tra `0` nhóm trùng). |
+| `sql/05_tests/06_reject_statistics.sql` | Thay `DISTANCE_LE_ZERO` bằng `DUPLICATE_ROW`; thêm `4b` (`Invalid` TC28) và `4c` (tỷ lệ reject theo `payment_type`). |
+| `docs/BaoCao_Phan_Hieu.md` | Cập nhật toàn bộ số liệu thực nghiệm 24 tháng (`2024-01` → `2025-12`). |
+| `README.md` | Cập nhật mục 10.2 theo quy tắc `TC27`/`TC28`. |
 
 ---
 
 ## 3. Chi tiết kỹ thuật khử trùng toàn file (`TC27`)
 
 * **Tập cột so sánh (`BUSINESS_COLS`, 20 cột):** `vendor_id`, `pickup_datetime`, `dropoff_datetime`, `passenger_count`, `trip_distance`, `rate_code_id`, `store_and_fwd_flag`, `pu_location_id`, `do_location_id`, `payment_type`, `fare_amount`, `extra`, `mta_tax`, `tip_amount`, `tolls_amount`, `improvement_surcharge`, `total_amount`, `congestion_surcharge`, `airport_fee`, `cbd_congestion_fee`.
-* **Chuẩn hóa trước khi băm:**
-  * Các phụ phí thiếu ở năm cũ (`congestion_surcharge`, `airport_fee`, `cbd_congestion_fee`) điền `0.0`.
-  * Toàn bộ cột số thực ép `float64`, làm tròn 2 chữ số, chuyển `-0.0` → `0.0` để tránh khác biệt bit pattern.
-  * Cột số nguyên ép nullable `Int16`/`Int32`; `store_and_fwd_flag` cắt khoảng trắng, viết hoa, lấy 1 ký tự (`None` nếu rỗng).
-* **Thuật toán:** Mỗi chunk 100.000 dòng băm bằng 2 `hash_key` 64-bit độc lập ghép thành số nguyên 128-bit (`(h1 << 64) | h2`) và đối chiếu với cùng một `seen_hashes = set()` khởi tạo theo từng tệp tháng, sau đó giải phóng bộ nhớ khi sang tệp tiếp theo.
-* **Tương thích ngược:** Tham số `seen_hashes=None` là tùy chọn nên các lời gọi cũ 5 tham số vẫn chạy bình thường.
+* **Chuẩn hóa trước khi băm:** phụ phí thiếu điền `0.0`; số thực ép `float64`, làm tròn 2 chữ số, `-0.0 → 0.0`; số nguyên ép nullable `Int16`/`Int32`; `store_and_fwd_flag` trim + upper + 1 ký tự (`None` nếu rỗng).
+* **Thuật toán:** Băm 2 `hash_key` 64-bit độc lập ghép thành khóa 128-bit `(h1 << 64) | h2`, lưu trong `seen_hashes = set()` theo từng tệp tháng và giải phóng bằng `del seen_hashes` khi sang tệp tiếp theo.
 
 ---
 
-## 4. Kết quả kiểm chứng đã thực hiện (29/12/2026)
+## 4. Kết quả kiểm chứng thực tế trên SQL Server (24 tháng — 30–31/12/2026)
 
-### 4.1. Unit test Python
-* Lệnh: `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`
-* Kết quả: **PASS – `Ran 3 tests in 0.153s — OK`** (`test_months`, `test_quality`, `test_dedup_within_and_across_chunks`).
-* Kiểm tra cú pháp: `py_compile` thành công trên `load_yellow_trip_to_staging.py` (cả `mage_etl/` và `mage_blocks/`) và `scripts/load_yellow_trip.py`.
+### 4.1. Tổng hợp từ `06_reject_statistics.sql` và `07_review_staging_yellow_trip.sql`
+* **Unit test Python:** `Ran 3 tests in 0.153s — OK`.
+* **Cấu trúc bảng (`07`):** `stg.yellow_trip` **25 cột**, `stg.yellow_trip_reject` **26 cột** (`51 dong`).
+* **Tổng dòng toàn kho (24 tháng):**
+  * **Nguồn đọc (`rows_read`):** **`89.892.322`**
+  * **Hợp lệ (`stg.yellow_trip`):** **`85.743.992`** (`95,39%`)
+  * **Bị loại (`stg.yellow_trip_reject`):** **`4.148.330`** (**`4,61%`**)
+  * **Cân bằng:** `85.743.992 + 4.148.330 = 89.892.322` (**khớp 100%**).
+* **Đối soát theo năm:**
+  * **2024:** `41.169.720` đọc | `40.421.702` hợp lệ | `748.018` reject (**`1,82%`**) | `4` trùng | `709.906` vào `Invalid`.
+  * **2025:** `48.722.602` đọc | `45.322.290` hợp lệ | `3.400.312` reject (**`6,98%`**) | `1` trùng | `1.142.736` vào `Invalid`.
+* **Kiểm tra `TC27` (khử trùng):**
+  * Bắt được đúng **`5` dòng trùng hoàn toàn** trên dữ liệu thật: `2024-02` (**1**, `batch_id=6`), `2024-07` (**1**, `batch_id=26`), `2024-10` (**2**, `batch_id=38`), `2025-07` (**1**, `batch_id=76`).
+  * Mục `D3` trong `07_review_staging_yellow_trip.sql`: **`0 dong`** (không còn nhóm trùng nào trong `85.743.992` dòng Staging).
+* **Kiểm tra `TC28` (giữ `distance <= 0 / NULL`):**
+  * **0** dòng `DISTANCE_LE_ZERO` trong `stg.yellow_trip_reject`.
+  * Đã giữ lại **`1.848.960`** dòng `distance <= 0` và **`3.682`** dòng `distance > 100` (`distance NULL = 0`, `distance < 0 = 0`) → tổng **`1.852.642`** dòng vào nhóm `Invalid` ở DDS (`2,16%` tổng dòng hợp lệ).
+* **Kiểm tra lỗi G9 còn sót (Mục D của `07`):** `dropoff_le_pickup = 0`, `over_24h = 0`, `fare_negative = 0`, `total_negative = 0`, `total_gt_1000 = 0`, `null_datetime = 0`.
+* **Kiểm tra `meta.etl_load_control` (Mục J của `07`):** **`48/48 Success`** (24 `yellow_trip` + 24 `fact_trip`).
+* **Kiểm tra `null_passenger_rows` (Mục E của `07`):** **`13.525.295`** dòng Flex Fare hợp lệ được giữ nguyên (khớp đúng `payment_type = 0` hợp lệ ở log `06`).
+* **Ghi chú retry thực tế:** `batch_id = 58` (`2025-03`, `Running`, **`rows_in_stg = 0`**) bị ngắt lúc `18:45:30`; `batch_id = 60` chạy lại lúc `18:46:27` đạt `Success` sạch, không gây trùng dữ liệu.
 
-### 4.2. Dry-run `process_chunk()` trên cả 6 tệp Parquet thật (22.617.681 dòng)
-* Thời gian thực thi: `92,7 giây`, exit code `0`. *(Lưu ý: đây là số liệu dry-run bằng Python trước khi nạp SQL Server; sau khi reload thật cần đối chiếu lại `SUM(total_amount)` và count bằng `08_master_period_checks.sql`.)*
-
-| Kỳ | Đọc nguồn | Hợp lệ | Bị loại | Tỷ lệ loại | Trùng (`DUPLICATE_ROW`) | Giữ lại → `Invalid` | `SUM(total_amount)` (USD) |
-|:---:|---:|---:|---:|---:|---:|---:|---:|
-| **2024-01** | 2.964.624 | 2.926.157 | 38.467 | 1,30% | 0 | 56.245 | 80.297.643,19 |
-| **2024-05** | 3.723.833 | 3.662.499 | 61.334 | 1,65% | 0 | 44.383 | 106.569.640,54 |
-| **2024-06** | 3.539.193 | 3.476.070 | 63.123 | 1,78% | 0 | 47.495 | 100.117.093,73 |
-| **2025-01** | 3.475.226 | 3.328.705 | 146.521 | 4,22% | 0 | 75.772 | 89.420.985,46 |
-| **2025-05** | 4.591.845 | 4.201.731 | 390.114 | 8,50% | 0 | 108.564 | 123.311.950,17 |
-| **2025-06** | 4.322.960 | 3.978.291 | 344.669 | 7,97% | 0 | 108.053 | 117.563.335,72 |
-| **TỔNG** | **22.617.681** | **21.573.453** | **1.044.228** | **4,62%** | **0** | **440.512** | **617.280.648,81** |
-
-### 4.3. Phân rã lý do reject và tác động theo `payment_type`
-* **Tổ hợp lý do reject chính (1.044.228 dòng):**
-  * `NEGATIVE_FARE`: 522.756 (50,06%)
-  * `NEGATIVE_FARE;INVALID_TOTAL_AMOUNT`: 381.198 (36,51%)
-  * `DROPOFF_LE_PICKUP`: 138.003 (13,22%)
-  * `INVALID_TOTAL_AMOUNT`: 1.926 (0,18%)
-  * `OUT_OF_PERIOD`: 165 (0,02%) | `DURATION_EXCEEDS_24H`: 111 (0,01%)
-  * `DUPLICATE_ROW`: 0 | `DISTANCE_LE_ZERO`: 0 (đã bỏ quy tắc)
-* **So sánh tác động TC28 trên 2 tháng đối chiếu (`2024-01`, `2025-01`):**
-  * `2024-01`: hợp lệ tăng **+56.190** dòng (2.869.967 → 2.926.157); tỷ lệ loại giảm 3,19% → **1,30%**.
-  * `2025-01`: hợp lệ tăng **+75.636** dòng (3.253.069 → 3.328.705); tỷ lệ loại giảm 6,39% → **4,22%**.
-* **Tỷ lệ reject theo `payment_type` (6 kỳ):**
+### 4.2. Phân rã lý do reject & tỷ lệ theo `payment_type` (24 tháng)
+* **Tổ hợp `reject_reason` chính:**
+  * `NEGATIVE_FARE`: `2.004.260` (`48,31%`)
+  * `NEGATIVE_FARE;INVALID_TOTAL_AMOUNT`: `1.575.095` (`37,97%`)
+  * `DROPOFF_LE_PICKUP`: `559.525` (`13,49%`)
+  * `INVALID_TOTAL_AMOUNT`: `7.940` (`0,19%`)
+  * `OUT_OF_PERIOD`: `628` (`0,02%`) | `DURATION_EXCEEDS_24H`: `565` (`0,01%`)
+  * `DUPLICATE_ROW`: `5` (`0,00%`) | Các tổ hợp đa lỗi khác: `312` (`0,01%`)
+* **Đếm theo quy tắc đơn (có trùng đếm khi 1 dòng nhiều lỗi):** `NEGATIVE_FARE` = `3.579.644`, `INVALID_TOTAL_AMOUNT` = `1.583.193`, `DROPOFF_LE_PICKUP` = `559.814`, `OUT_OF_PERIOD` = `634`, `DURATION_EXCEEDS_24H` = `582`, `DUPLICATE_ROW` = `5`.
+* **Tỷ lệ reject theo `payment_type`:**
 
 | `payment_type` | Hợp lệ | Bị loại | Tổng | Tỷ lệ bị loại |
 |---|---:|---:|---:|---:|
-| `0` – Flex Fare | 3.342.652 | 562.228 | 3.904.880 | **14,40%** |
-| `1` – Credit card | 15.383.896 | 115.284 | 15.499.180 | **0,74%** |
-| `2` – Cash | 2.504.342 | 102.885 | 2.607.227 | **3,95%** |
-| `3` – No charge | 100.417 | 49.304 | 149.721 | **32,93%** |
-| `4` – Dispute | 242.144 | 214.526 | 456.670 | **46,98%** |
-| `5` – Unknown | 2 | 1 | 3 | 33,33% |
+| `1` – Credit card | 61.037.241 | 468.918 | 61.506.159 | **0,76%** |
+| `0` – Flex Fare | 13.525.295 | 2.177.831 | 15.703.126 | **13,87%** |
+| `2` – Cash | 9.775.548 | 418.885 | 10.194.433 | **4,11%** |
+| `4` – Dispute | 1.002.942 | 885.765 | 1.888.707 | **46,90%** |
+| `3` – No charge | 402.964 | 196.926 | 599.890 | **32,83%** |
+| `5` – Unknown | 2 | 5 | 7 | 71,43% |
 
-*(Đính chính lại nhận định cũ: nhóm Flex Fare vẫn giữ được **85,60%** số dòng, không phải "phần lớn bị loại"; hai nhóm có tỷ lệ reject cao nhất là Dispute và No charge.)*
-
----
-
-## 5. Hướng dẫn reload & nghiệm thu trên SQL Server
-
-> **Môi trường đã chuẩn bị:** SQL Server 2022 **Developer Edition** (`PHUHIEU\HIEUMSSQSERVER`), DB `NYCTaxi_DW` đã chuyển sang `D:\SQLData\` (chế độ `RECOVERY SIMPLE`), đủ 16 bảng (`dds`: 9, `meta`: 4, `stg`: 3) và 13/13 cột trên `dds.fact_trip`.
-
-### Bước 1: Reset dữ liệu và trạng thái nạp cũ (chỉ chạy 1 lần trước reload)
-```sql
-USE NYCTaxi_DW;
-GO
-DELETE FROM dds.fact_trip;
-DELETE FROM stg.yellow_trip;
-DELETE FROM stg.yellow_trip_reject;
-DELETE FROM meta.etl_load_control WHERE dataset IN ('yellow_trip', 'fact_trip');
-GO
-```
-
-### Bước 2: Chạy reload đủ 6 kỳ qua Master ETL (PowerShell)
-```powershell
-.\.venv\Scripts\Activate.ps1
-$env:DB_SERVER="localhost\HIEUMSSQSERVER"
-$env:DATA_DIR="D:\Hocki7\BI\dw-taxi\data\source"
-
-python scripts/run_master_etl.py --months 2024-01 2024-05 2024-06 2025-01 2025-05 2025-06
-```
-
-### Bước 3: Kiểm tra & lưu log/ảnh minh chứng
-1. Chạy `sql/05_tests/08_master_period_checks.sql` cho từng kỳ (`2024-01`, `2024-05`, `2024-06`, `2025-01`, `2025-05`, `2025-06`) — kỳ vọng **18/18 PASS** mỗi kỳ (gồm `TC27` và `TC28`).
-2. Chạy `sql/05_tests/05_reconcile_checks.sql` — kỳ vọng **8/8 PASS**.
-3. Chạy `sql/05_tests/06_reject_statistics.sql` và `sql/05_tests/07_review_staging_yellow_trip.sql` — lưu kết quả thật để đối chiếu với bảng dry-run ở mục 4.2–4.3.
-4. Kiểm tra `meta.etl_batch` và `meta.etl_load_control`: đủ 6 kỳ `Success`, `message` ghi `TC27 dedup=0; TC28 keep distance<=0/NULL`.
+*(Chi tiết bảng đủ 24 tháng xem ở mục 2.5.1 trong [BaoCao_Phan_Hieu.md](file:///d:/Hocki7/BI/dw-taxi/docs/BaoCao_Phan_Hieu.md).)*
 
 ---
 
-## 6. Checklist đóng task P04 & bàn giao
+## 5. Checklist đóng task P04 & bàn giao
 
 - [x] Bỏ reject `DISTANCE_LE_ZERO` ở Staging (`TC28`).
 - [x] Thêm khử trùng toàn file trên 20 cột nghiệp vụ (`TC27`).
 - [x] Đồng bộ `mage_etl/` và `mage_blocks/` (trùng SHA256).
 - [x] Cập nhật và chạy PASS unit test (`3/3 OK`).
 - [x] Cập nhật SQL kiểm thử/thống kê (`06`, `07`, `08`).
-- [x] Dry-run xác minh logic và số liệu trên cả 6 tệp Parquet thật.
-- [x] Cập nhật `docs/BaoCao_Phan_Hieu.md` và `README.md`.
-- [ ] **Chờ thực hiện:** Reload thật đủ 6 kỳ vào SQL Server và lưu log PASS (`08`, `05`, `06`).
-- [ ] **Chờ thực hiện:** Thông báo nhóm cập nhật lại phạm vi **6 kỳ** (thay vì 8 kỳ) trong file phân công/báo cáo chung và kiểm tra diff `sql/03_dds/03_dds_tables.sql` trước khi commit.
-- [ ] Bàn giao dữ liệu Staging/DDS cho **Huy** (`P06`, `P15`), **Cường** (`P05`, `P07`, `P08`) và chuyển sang **`P09`** (viết truy vấn yêu cầu cơ bản #1–5, #7–8).
+- [x] Nạp thật **24 tháng (`2024-01` → `2025-12`)** trên Docker SQL Server 2022 Developer (`48/48 Success` trong `meta.etl_load_control`).
+- [x] Chạy và xác nhận `06_reject_statistics.sql` + `07_review_staging_yellow_trip.sql` (`TC27`: 5 dòng trùng bắt được, 0 nhóm trùng còn sót; `TC28`: 1.852.642 dòng giữ lại vào `Invalid`, 0 `DISTANCE_LE_ZERO`).
+- [x] Cập nhật số liệu thật 24 tháng vào [BaoCao_Phan_Hieu.md](file:///d:/Hocki7/BI/dw-taxi/docs/BaoCao_Phan_Hieu.md) và tài liệu này.
+- [ ] Lưu bổ sung log `05_reconcile_checks.sql` (8/8 PASS toàn kho) và `09_basic_requirements.sql` (`P09`) để đính kèm báo cáo PDF (`P17`).
+- [ ] Bàn giao kết quả `P04` cho **Huy** (`P06`, `P15`) và **Cường** (`P05`, `P07`, `P08`).
