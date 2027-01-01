@@ -4,7 +4,6 @@ data/source/*
 *.parquet
 *.zip
 *.bak
-*.pbix
 profiling_report.xlsx
 
 # Python
