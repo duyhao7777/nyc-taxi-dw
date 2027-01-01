@@ -1,0 +1,264 @@
+location_id,borough,zone,lon,lat,shape_area
+1,EWR,Newark Airport,-74.173997,40.691847,0.00078231
+2,Queens,Jamaica Bay,-73.826454,40.624088,0.00486634
+3,Bronx,Allerton/Pelham Gardens,-73.847317,40.864432,0.00031441
+4,Manhattan,Alphabet City,-73.977009,40.723748,0.00011187
+5,Staten Island,Arden Heights,-74.188359,40.552765,0.00049796
+6,Staten Island,Arrochar/Fort Wadsworth,-74.071731,40.600311,0.00060646
+7,Queens,Astoria,-73.919674,40.761447,0.00038979
+8,Queens,Astoria Park,-73.923043,40.778576,2.659e-05
+9,Queens,Auburndale,-73.788014,40.751054,0.00033844
+10,Queens,Baisley Park,-73.791048,40.678877,0.00043582
+11,Brooklyn,Bath Beach,-74.007452,40.604264,0.00026452
+12,Manhattan,Battery Park,-74.015386,40.702989,4.151e-05
+13,Manhattan,Battery Park City,-74.016108,40.71198,0.00014936
+14,Brooklyn,Bay Ridge,-74.02988,40.62481,0.00138178
+15,Queens,Bay Terrace/Fort Totten,-73.785958,40.783359,0.00092522
+16,Queens,Bayside,-73.773491,40.762767,0.00087189
+17,Brooklyn,Bedford,-73.949906,40.691515,0.00032296
+18,Bronx,Bedford Park,-73.890224,40.867621,0.00014885
+19,Queens,Bellerose,-73.726668,40.735499,0.00054666
+20,Bronx,Belmont,-73.885836,40.857721,0.00013451
+21,Brooklyn,Bensonhurst East,-73.983493,40.601457,0.00038025
+22,Brooklyn,Bensonhurst West,-73.995243,40.612191,0.00047206
+23,Staten Island,Bloomfield/Emerson Hill,-74.170887,40.606444,0.00219557
+24,Manhattan,Bloomingdale,-73.965496,40.801922,6.072e-05
+25,Brooklyn,Boerum Hill,-73.986166,40.68564,0.00012417
+26,Brooklyn,Borough Park,-73.988653,40.630969,0.00053404
+27,Queens,Breezy Point/Fort Tilden/Riis Beach,-73.906655,40.55921,0.00134089
+28,Queens,Briarwood/Jamaica Hills,-73.808757,40.711573,0.0002912
+29,Brooklyn,Brighton Beach,-73.961237,40.580933,0.00020167
+30,Queens,Broad Channel,-73.821859,40.603688,0.00014586
+31,Bronx,Bronx Park,-73.875462,40.857737,0.00033398
+32,Bronx,Bronxdale,-73.864961,40.864035,0.00015088
+33,Brooklyn,Brooklyn Heights,-73.995275,40.695802,0.00014742
+34,Brooklyn,Brooklyn Navy Yard,-73.971226,40.700893,0.00017395
+35,Brooklyn,Brownsville,-73.91025,40.664019,0.00032383
+36,Brooklyn,Bushwick North,-73.917772,40.700587,0.00024767
+37,Brooklyn,Bushwick South,-73.922289,40.695006,0.00045206
+38,Queens,Cambria Heights,-73.73554,40.694346,0.00032739
+39,Brooklyn,Canarsie,-73.899728,40.638045,0.00090028
+40,Brooklyn,Carroll Gardens,-73.995985,40.679178,0.00010895
+41,Manhattan,Central Harlem,-73.951299,40.804327,0.00014309
+42,Manhattan,Central Harlem North,-73.940821,40.818282,0.0002639
+43,Manhattan,Central Park,-73.965565,40.782353,0.00037966
+44,Staten Island,Charleston/Tottenville,-74.233524,40.525498,0.00194466
+45,Manhattan,Chinatown,-73.998236,40.712494,9.136e-05
+46,Bronx,City Island,-73.786743,40.846994,0.00092639
+47,Bronx,Claremont/Bathgate,-73.900304,40.842812,0.0001632
+48,Manhattan,Clinton East,-73.989842,40.762252,9.425e-05
+49,Brooklyn,Clinton Hill,-73.96238,40.688009,0.00020319
+50,Manhattan,Clinton West,-73.994998,40.76621,0.00017325
+51,Bronx,Co-Op City,-73.828246,40.873951,0.00039576
+52,Brooklyn,Cobble Hill,-73.996723,40.68665,4.52e-05
+53,Queens,College Point,-73.842887,40.780925,0.00094753
+54,Brooklyn,Columbia Street,-74.002719,40.68708,0.00013245
+55,Brooklyn,Coney Island,-73.987867,40.576944,0.00073627
+56,Queens,Corona,-73.858867,40.741389,0.00018091
+57,Queens,Corona,-73.853533,40.751846,1.803e-05
+58,Bronx,Country Club,-73.820253,40.841522,0.00020498
+59,Bronx,Crotona Park,-73.895023,40.838543,6.288e-05
+60,Bronx,Crotona Park East,-73.885914,40.833885,0.00016183
+61,Brooklyn,Crown Heights North,-73.939259,40.674481,0.00051077
+62,Brooklyn,Crown Heights South,-73.948811,40.666551,0.00015824
+63,Brooklyn,Cypress Hills,-73.878201,40.683853,0.00035319
+64,Queens,Douglaston,-73.739304,40.760657,0.0010579
+65,Brooklyn,Downtown Brooklyn/MetroTech,-73.986093,40.695272,8.18e-05
+66,Brooklyn,DUMBO/Vinegar Hill,-73.9858,40.702272,0.00010838
+67,Brooklyn,Dyker Heights,-74.013793,40.619625,0.00039428
+68,Manhattan,East Chelsea,-73.999915,40.748431,0.00011107
+69,Bronx,East Concourse/Concourse Village,-73.915108,40.831357,0.00019905
+70,Queens,East Elmhurst,-73.868369,40.763242,0.00019546
+71,Brooklyn,East Flatbush/Farragut,-73.937971,40.644292,0.00038257
+72,Brooklyn,East Flatbush/Remsen Village,-73.922244,40.652363,0.00032353
+73,Queens,East Flushing,-73.807323,40.754074,0.0002918
+74,Manhattan,East Harlem North,-73.937338,40.801232,0.00029504
+75,Manhattan,East Harlem South,-73.945753,40.790029,0.00024056
+76,Brooklyn,East New York,-73.876773,40.660992,0.0012666
+77,Brooklyn,East New York/Pennsylvania Avenue,-73.895326,40.666509,0.00019192
+78,Bronx,East Tremont,-73.885542,40.844944,0.00019111
+79,Manhattan,East Village,-73.98606,40.727684,0.00010789
+80,Brooklyn,East Williamsburg,-73.936785,40.71533,0.00040732
+81,Bronx,Eastchester,-73.836731,40.880791,0.00039957
+82,Queens,Elmhurst,-73.877165,40.739423,0.0003236
+83,Queens,Elmhurst/Maspeth,-73.892265,40.73834,0.00021746
+84,Staten Island,Eltingville/Annadale/Prince's Bay,-74.187693,40.528711,0.00207376
+85,Brooklyn,Erasmus,-73.951633,40.646141,0.00014364
+86,Queens,Far Rockaway,-73.755222,40.602422,0.00062328
+87,Manhattan,Financial District North,-74.007533,40.706854,6.721e-05
+88,Manhattan,Financial District South,-74.011546,40.703315,5.73e-05
+89,Brooklyn,Flatbush/Ditmas Park,-73.960953,40.637856,0.00044755
+90,Manhattan,Flatiron,-73.996969,40.742281,5.531e-05
+91,Brooklyn,Flatlands,-73.930082,40.626284,0.00053733
+92,Queens,Flushing,-73.828824,40.761267,0.00037495
+93,Queens,Flushing Meadows-Corona Park,-73.840839,40.740662,0.00059428
+94,Bronx,Fordham South,-73.899685,40.858129,6.258e-05
+95,Queens,Forest Hills,-73.847727,40.72143,0.00057277
+96,Queens,Forest Park/Highland Park,-73.871578,40.696972,0.00054757
+97,Brooklyn,Fort Greene,-73.974894,40.690841,0.0001633
+98,Queens,Fresh Meadows,-73.777285,40.734442,0.00048577
+99,Staten Island,Freshkills Park,-74.186394,40.57681,0.00121016
+100,Manhattan,Garment District,-73.988786,40.753511,3.747e-05
+101,Queens,Glen Oaks,-73.710963,40.745905,0.00045234
+102,Queens,Glendale,-73.875702,40.703564,0.0002966
+103,Manhattan,Governor's Island/Ellis Island/Liberty Island,-74.045188,40.68991,6.33e-06
+104,Manhattan,Governor's Island/Ellis Island/Liberty Island,-74.040717,40.698768,1.192e-05
+105,Manhattan,Governor's Island/Ellis Island/Liberty Island,-74.018998,40.68885,0.00036864
+106,Brooklyn,Gowanus,-73.990708,40.673527,0.00011362
+107,Manhattan,Gramercy,-73.98407,40.736863,7.461e-05
+108,Brooklyn,Gravesend,-73.981558,40.588419,0.00035287
+109,Staten Island,Great Kills,-74.150877,40.551777,0.0011696
+110,Staten Island,Great Kills Park,-74.128356,40.545789,0.00052575
+111,Brooklyn,Green-Wood Cemetery,-73.990221,40.652122,0.00020868
+112,Brooklyn,Greenpoint,-73.949425,40.729448,0.00046207
+113,Manhattan,Greenwich Village North,-73.994375,40.732591,5.796e-05
+114,Manhattan,Greenwich Village South,-73.997324,40.728312,4.702e-05
+115,Staten Island,Grymes Hill/Clifton,-74.087905,40.61794,0.00037317
+116,Manhattan,Hamilton Heights,-73.948568,40.827006,0.00026042
+117,Queens,Hammels/Arverne,-73.789681,40.594018,0.00090429
+118,Staten Island,Heartland Village/Todt Hill,-74.132994,40.586543,0.00182694
+119,Bronx,Highbridge,-73.926168,40.837945,0.00018578
+120,Manhattan,Highbridge Park,-73.929938,40.847022,9.315e-05
+121,Queens,Hillcrest/Pomonok,-73.802489,40.728382,0.00038456
+122,Queens,Hollis,-73.76116,40.710656,0.0002266
+123,Brooklyn,Homecrest,-73.964318,40.599976,0.00029645
+124,Queens,Howard Beach,-73.844945,40.658306,0.00075484
+125,Manhattan,Hudson Sq,-74.007469,40.726235,7.643e-05
+126,Bronx,Hunts Point,-73.885562,40.812079,0.00070327
+127,Manhattan,Inwood,-73.919342,40.866082,0.0001632
+128,Manhattan,Inwood Hill Park,-73.924324,40.87238,0.00020741
+129,Queens,Jackson Heights,-73.885218,40.757285,0.00047399
+130,Queens,Jamaica,-73.793967,40.704396,0.00046832
+131,Queens,Jamaica Estates,-73.776147,40.720627,0.0004237
+132,Queens,JFK Airport,-73.786511,40.646928,0.0020383
+133,Brooklyn,Kensington,-73.976195,40.64059,0.00015719
+134,Queens,Kew Gardens,-73.828802,40.708087,0.00020238
+135,Queens,Kew Gardens Hills,-73.821222,40.72837,0.00046791
+136,Bronx,Kingsbridge Heights,-73.905902,40.865218,0.00014852
+137,Manhattan,Kips Bay,-73.976424,40.740455,0.00011646
+138,Queens,LaGuardia Airport,-73.873203,40.77433,0.0005368
+139,Queens,Laurelton,-73.744193,40.677056,0.00044667
+140,Manhattan,Lenox Hill East,-73.954719,40.765526,0.0001142
+141,Manhattan,Lenox Hill West,-73.959594,40.767015,7.665e-05
+142,Manhattan,Lincoln Square East,-73.981534,40.773639,7.565e-05
+143,Manhattan,Lincoln Square West,-73.987571,40.775961,0.00015109
+144,Manhattan,Little Italy/NoLiTa,-73.99698,40.720897,4.748e-05
+145,Queens,Long Island City/Hunters Point,-73.948953,40.745396,0.00034664
+146,Queens,Long Island City/Queens Plaza,-73.934791,40.754217,0.00010464
+147,Bronx,Longwood,-73.898967,40.819818,0.00010642
+148,Manhattan,Lower East Side,-73.990935,40.718898,6.975e-05
+149,Brooklyn,Madison,-73.948135,40.604913,0.00027064
+150,Brooklyn,Manhattan Beach,-73.943585,40.58048,0.00033257
+151,Manhattan,Manhattan Valley,-73.968175,40.79794,0.00012885
+152,Manhattan,Manhattanville,-73.953794,40.817988,0.00014664
+153,Manhattan,Marble Hill,-73.91043,40.875923,3.247e-05
+154,Brooklyn,Marine Park/Floyd Bennett Field,-73.901037,40.593982,0.00178969
+155,Brooklyn,Marine Park/Mill Basin,-73.915289,40.614598,0.00086826
+156,Staten Island,Mariners Harbor,-74.167336,40.631179,0.00105212
+157,Queens,Maspeth,-73.902286,40.724014,0.00035437
+158,Manhattan,Meatpacking/West Village West,-74.00895,40.734998,0.00018557
+159,Bronx,Melrose South,-73.91275,40.81826,0.00017125
+160,Queens,Middle Village,-73.880004,40.718332,0.00057123
+161,Manhattan,Midtown Center,-73.977697,40.758026,7.191e-05
+162,Manhattan,Midtown East,-73.972362,40.756677,4.789e-05
+163,Manhattan,Midtown North,-73.977576,40.764422,4.086e-05
+164,Manhattan,Midtown South,-73.985161,40.748576,5.563e-05
+165,Brooklyn,Midwood,-73.956821,40.620923,0.00035396
+166,Manhattan,Morningside Heights,-73.961761,40.809356,0.00025528
+167,Bronx,Morrisania/Melrose,-73.902326,40.827527,0.00016753
+168,Bronx,Mott Haven/Port Morris,-73.917292,40.807542,0.00054706
+169,Bronx,Mount Hope,-73.905023,40.849038,0.00014603
+170,Manhattan,Murray Hill,-73.97849,40.747748,7.432e-05
+171,Queens,Murray Hill-Queens,-73.80954,40.768341,0.0005201
+172,Staten Island,New Dorp/Midland Beach,-74.104995,40.571805,0.0006584
+173,Queens,North Corona,-73.86301,40.752559,0.00017833
+174,Bronx,Norwood,-73.879138,40.877113,0.00015593
+175,Queens,Oakland Gardens,-73.754667,40.74272,0.00050492
+176,Staten Island,Oakwood,-74.122481,40.561962,0.00065778
+177,Brooklyn,Ocean Hill,-73.913601,40.676631,0.00019889
+178,Brooklyn,Ocean Parkway South,-73.970328,40.61731,0.00017581
+179,Queens,Old Astoria,-73.928346,40.771491,0.00018389
+180,Queens,Ozone Park,-73.846962,40.675598,0.00024768
+181,Brooklyn,Park Slope,-73.981434,40.670386,0.00030689
+182,Bronx,Parkchester,-73.858021,40.837725,9.106e-05
+183,Bronx,Pelham Bay,-73.831655,40.84915,9.519e-05
+184,Bronx,Pelham Bay Park,-73.808044,40.868345,0.00198883
+185,Bronx,Pelham Parkway,-73.854366,40.854453,0.00022854
+186,Manhattan,Penn Station/Madison Sq West,-73.992437,40.748498,3.707e-05
+187,Staten Island,Port Richmond,-74.140778,40.628176,0.0004212
+188,Brooklyn,Prospect-Lefferts Gardens,-73.947418,40.658716,0.000313
+189,Brooklyn,Prospect Heights,-73.967599,40.677588,0.00010143
+190,Brooklyn,Prospect Park,-73.969029,40.661643,0.00027087
+191,Queens,Queens Village,-73.741596,40.715489,0.00068846
+192,Queens,Queensboro Hill,-73.815282,40.743794,0.00037381
+193,Queens,Queensbridge/Ravenswood,-73.941969,40.760315,0.00014559
+194,Manhattan,Randalls Island,-73.924648,40.790969,0.00027348
+195,Brooklyn,Red Hook,-74.009146,40.675578,0.00080165
+196,Queens,Rego Park,-73.86336,40.726231,0.00019747
+197,Queens,Richmond Hill,-73.830903,40.694563,0.00050469
+198,Queens,Ridgewood,-73.901689,40.706512,0.00049981
+199,Bronx,Rikers Island,-73.882645,40.791168,0.00028875
+200,Bronx,Riverdale/North Riverdale/Fieldston,-73.907059,40.899584,0.00074464
+201,Queens,Rockaway Park,-73.843473,40.577975,0.00061935
+202,Manhattan,Roosevelt Island,-73.949774,40.762168,0.00010618
+203,Queens,Rosedale,-73.739513,40.657771,0.00061513
+204,Staten Island,Rossville/Woodrow,-74.207748,40.540371,0.00064138
+205,Queens,Saint Albans,-73.763173,40.691216,0.00076622
+206,Staten Island,Saint George/New Brighton,-74.10232,40.638993,0.00094439
+207,Queens,Saint Michaels Cemetery/Woodside,-73.899396,40.763902,4.472e-05
+208,Bronx,Schuylerville/Edgewater Park,-73.823537,40.823323,0.00202033
+209,Manhattan,Seaport,-74.003715,40.708995,3.887e-05
+210,Brooklyn,Sheepshead Bay,-73.940495,40.592054,0.00045316
+211,Manhattan,SoHo,-74.001505,40.72392,3.973e-05
+212,Bronx,Soundview/Bruckner,-73.869605,40.827944,0.00016128
+213,Bronx,Soundview/Castle Hill,-73.859882,40.817407,0.00090408
+214,Staten Island,South Beach/Dongan Hills,-74.085513,40.586741,0.00081198
+215,Queens,South Jamaica,-73.791009,40.694438,0.00039565
+216,Queens,South Ozone Park,-73.819507,40.676111,0.00081608
+217,Brooklyn,South Williamsburg,-73.958587,40.703915,0.00011473
+218,Queens,Springfield Gardens North,-73.77301,40.672051,0.00028129
+219,Queens,Springfield Gardens South,-73.764498,40.662167,0.00042818
+220,Bronx,Spuyten Duyvil/Kingsbridge,-73.910702,40.882379,0.00031304
+221,Staten Island,Stapleton,-74.073747,40.618729,0.00089011
+222,Brooklyn,Starrett City,-73.882302,40.647478,0.00013027
+223,Queens,Steinway,-73.905468,40.777374,0.00076436
+224,Manhattan,Stuy Town/Peter Cooper Village,-73.976658,40.731823,9.848e-05
+225,Brooklyn,Stuyvesant Heights,-73.931882,40.68815,0.00031084
+226,Queens,Sunnyside,-73.924703,40.737712,0.00076194
+227,Brooklyn,Sunset Park East,-74.00466,40.641881,0.00026832
+228,Brooklyn,Sunset Park West,-74.01127,40.65233,0.00099341
+229,Manhattan,Sutton Place/Turtle Bay North,-73.965179,40.756731,9.471e-05
+230,Manhattan,Times Sq/Theatre District,-73.984196,40.759815,5.609e-05
+231,Manhattan,TriBeCa/Civic Center,-74.007893,40.717781,0.00016693
+232,Manhattan,Two Bridges/Seward Park,-73.983054,40.714771,0.00021605
+233,Manhattan,UN/Turtle Bay South,-73.970462,40.749943,0.00011619
+234,Manhattan,Union Sq,-73.990424,40.740294,7.311e-05
+235,Bronx,University Heights/Morris Heights,-73.915959,40.852496,0.00021284
+236,Manhattan,Upper East Side North,-73.957012,40.780439,0.00010286
+237,Manhattan,Upper East Side South,-73.965637,40.76862,9.599e-05
+238,Manhattan,Upper West Side North,-73.973062,40.791693,0.00018476
+239,Manhattan,Upper West Side South,-73.978621,40.783959,0.00020472
+240,Bronx,Van Cortlandt Park,-73.882022,40.894637,0.00072213
+241,Bronx,Van Cortlandt Village,-73.89566,40.87649,0.00025468
+242,Bronx,Van Nest/Morris Park,-73.85084,40.846754,0.00036007
+243,Manhattan,Washington Heights North,-73.932785,40.857162,0.00043838
+244,Manhattan,Washington Heights South,-73.941385,40.841595,0.0003597
+245,Staten Island,West Brighton,-74.102794,40.630037,0.00046618
+246,Manhattan,West Chelsea/Hudson Yards,-74.004008,40.753267,0.0002813
+247,Bronx,West Concourse,-73.924581,40.828831,0.00020562
+248,Bronx,West Farms/Bronx River,-73.872321,40.834167,0.00014959
+249,Manhattan,West Village,-74.002832,40.734537,7.222e-05
+250,Bronx,Westchester Village/Unionport,-73.848627,40.832101,0.00024098
+251,Staten Island,Westerleigh,-74.125283,40.616938,0.00062575
+252,Queens,Whitestone,-73.815707,40.788217,0.00102526
+253,Queens,Willets Point,-73.841338,40.760579,7.834e-05
+254,Bronx,Williamsbridge/Olinville,-73.858993,40.88214,0.00036004
+255,Brooklyn,Williamsburg (North Side),-73.957431,40.718745,0.00017231
+256,Brooklyn,Williamsburg (South Side),-73.959803,40.710817,0.00016861
+257,Brooklyn,Windsor Terrace,-73.978078,40.653609,0.00013891
+258,Queens,Woodhaven,-73.855729,40.68871,0.00036621
+259,Bronx,Woodlawn/Wakefield,-73.852213,40.897939,0.00039455
+260,Queens,Woodside,-73.906342,40.744262,0.00042235
+261,Manhattan,World Trade Center,-74.013069,40.70914,3.434e-05
+262,Manhattan,Yorkville East,-73.946685,40.775916,0.00012233
+263,Manhattan,Yorkville West,-73.951006,40.778766,6.577e-05

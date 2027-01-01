@@ -1,0 +1,309 @@
+year_num,group_order,passenger_group,rate_code_id,rate_code_name,band_order,distance_band,trips,revenue_usd,valid_dist_sum,valid_dist_trips
+2024,1,Single_passenger,1,Standard rate,1,Under 1 mile,6502828,91749113.91,4426472.37,6502828
+2024,1,Single_passenger,1,Standard rate,2,1 to 3 miles,13676425,287248356.52,23828909.65,13676425
+2024,1,Single_passenger,1,Standard rate,3,3 to 7 miles,3923528,133748912.58,16932640.88,3923528
+2024,1,Single_passenger,1,Standard rate,4,7 to 15 miles,1989632,127063524.06,19551044.69,1989632
+2024,1,Single_passenger,1,Standard rate,5,15 miles and up,274074,25753224.14,5209072.57,274074
+2024,1,Single_passenger,1,Standard rate,6,Invalid,193509,2768364.91,0.0,0
+2024,1,Single_passenger,2,JFK,1,Under 1 mile,15478,1221360.24,2362.46,15478
+2024,1,Single_passenger,2,JFK,2,1 to 3 miles,3566,312969.17,6932.02,3566
+2024,1,Single_passenger,2,JFK,3,3 to 7 miles,4515,405642.89,21841.36,4515
+2024,1,Single_passenger,2,JFK,4,7 to 15 miles,19508,1785161.44,242087.8,19508
+2024,1,Single_passenger,2,JFK,5,15 miles and up,762094,71712113.69,14120039.35,762094
+2024,1,Single_passenger,2,JFK,6,Invalid,19509,1581232.84,0.0,0
+2024,1,Single_passenger,3,Newark,1,Under 1 mile,2482,69719.85,560.37,2482
+2024,1,Single_passenger,3,Newark,2,1 to 3 miles,1126,44527.14,2117.39,1126
+2024,1,Single_passenger,3,Newark,3,3 to 7 miles,2537,150630.32,12705.3,2537
+2024,1,Single_passenger,3,Newark,4,7 to 15 miles,14574,1447534.04,178531.82,14574
+2024,1,Single_passenger,3,Newark,5,15 miles and up,49867,6709287.54,968321.69,49867
+2024,1,Single_passenger,3,Newark,6,Invalid,3543,105864.06,0.0,0
+2024,1,Single_passenger,4,Nassau or Westchester,1,Under 1 mile,146,1550.44,60.58,146
+2024,1,Single_passenger,4,Nassau or Westchester,2,1 to 3 miles,255,7072.51,524.99,255
+2024,1,Single_passenger,4,Nassau or Westchester,3,3 to 7 miles,3357,173861.7,18764.87,3357
+2024,1,Single_passenger,4,Nassau or Westchester,4,7 to 15 miles,20037,1451185.39,214967.81,20037
+2024,1,Single_passenger,4,Nassau or Westchester,5,15 miles and up,47881,8308736.88,1264206.85,47881
+2024,1,Single_passenger,4,Nassau or Westchester,6,Invalid,321,57914.43,0.0,0
+2024,1,Single_passenger,5,Negotiated fare,1,Under 1 mile,26849,2021138.26,4974.1,26849
+2024,1,Single_passenger,5,Negotiated fare,2,1 to 3 miles,9243,504073.08,17715.79,9243
+2024,1,Single_passenger,5,Negotiated fare,3,3 to 7 miles,13441,957671.47,64633.55,13441
+2024,1,Single_passenger,5,Negotiated fare,4,7 to 15 miles,21219,1943155.88,224104.71,21219
+2024,1,Single_passenger,5,Negotiated fare,5,15 miles and up,24582,3519261.8,573151.81,24582
+2024,1,Single_passenger,5,Negotiated fare,6,Invalid,91411,6503578.74,0.0,0
+2024,1,Single_passenger,6,Group ride,1,Under 1 mile,10,81.38,2.71,10
+2024,1,Single_passenger,6,Group ride,2,1 to 3 miles,5,41.75,10.99,5
+2024,1,Single_passenger,6,Group ride,3,3 to 7 miles,4,58.5,19.24,4
+2024,1,Single_passenger,6,Group ride,4,7 to 15 miles,1,4.0,11.0,1
+2024,1,Single_passenger,6,Group ride,5,15 miles and up,1,0.0,19.5,1
+2024,1,Single_passenger,6,Group ride,6,Invalid,37,3608.44,0.0,0
+2024,1,Single_passenger,99,Unknown,1,Under 1 mile,19398,405110.07,11760.9,19398
+2024,1,Single_passenger,99,Unknown,2,1 to 3 miles,72535,1557339.39,141756.86,72535
+2024,1,Single_passenger,99,Unknown,3,3 to 7 miles,115817,3256392.28,564666.65,115817
+2024,1,Single_passenger,99,Unknown,4,7 to 15 miles,170739,7221308.32,1801882.66,170739
+2024,1,Single_passenger,99,Unknown,5,15 miles and up,56164,3232637.39,1053493.2,56164
+2024,1,Single_passenger,99,Unknown,6,Invalid,23743,869577.77,0.0,0
+2024,2,Small_group,1,Standard rate,1,Under 1 mile,1500900,21711897.23,1034982.65,1500900
+2024,2,Small_group,1,Standard rate,2,1 to 3 miles,3433069,72937987.83,6018409.02,3433069
+2024,2,Small_group,1,Standard rate,3,3 to 7 miles,1074904,36960049.37,4654854.38,1074904
+2024,2,Small_group,1,Standard rate,4,7 to 15 miles,531151,34311017.74,5274088.0,531151
+2024,2,Small_group,1,Standard rate,5,15 miles and up,78726,7417463.84,1503359.22,78726
+2024,2,Small_group,1,Standard rate,6,Invalid,33044,495743.38,0.0,0
+2024,2,Small_group,2,JFK,1,Under 1 mile,8198,654046.82,1260.47,8198
+2024,2,Small_group,2,JFK,2,1 to 3 miles,1933,171418.74,3811.61,1933
+2024,2,Small_group,2,JFK,3,3 to 7 miles,2420,219149.31,11789.19,2420
+2024,2,Small_group,2,JFK,4,7 to 15 miles,11061,1003862.34,137080.18,11061
+2024,2,Small_group,2,JFK,5,15 miles and up,478479,44557881.98,8812833.0,478479
+2024,2,Small_group,2,JFK,6,Invalid,11825,954051.36,0.0,0
+2024,2,Small_group,3,Newark,1,Under 1 mile,1841,50754.87,346.16,1841
+2024,2,Small_group,3,Newark,2,1 to 3 miles,680,27918.72,1265.9,680
+2024,2,Small_group,3,Newark,3,3 to 7 miles,1360,79037.88,6802.35,1360
+2024,2,Small_group,3,Newark,4,7 to 15 miles,7167,713168.98,88117.11,7167
+2024,2,Small_group,3,Newark,5,15 miles and up,32275,4295656.81,627774.86,32275
+2024,2,Small_group,3,Newark,6,Invalid,2375,67318.69,0.0,0
+2024,2,Small_group,4,Nassau or Westchester,1,Under 1 mile,27,342.73,15.47,27
+2024,2,Small_group,4,Nassau or Westchester,2,1 to 3 miles,69,2198.33,140.12,69
+2024,2,Small_group,4,Nassau or Westchester,3,3 to 7 miles,1251,67568.42,7049.59,1251
+2024,2,Small_group,4,Nassau or Westchester,4,7 to 15 miles,7147,525930.47,76381.47,7147
+2024,2,Small_group,4,Nassau or Westchester,5,15 miles and up,14383,2443113.72,373251.71,14383
+2024,2,Small_group,4,Nassau or Westchester,6,Invalid,66,18488.01,0.0,0
+2024,2,Small_group,5,Negotiated fare,1,Under 1 mile,17704,1470024.27,2907.18,17704
+2024,2,Small_group,5,Negotiated fare,2,1 to 3 miles,5686,358464.28,10800.48,5686
+2024,2,Small_group,5,Negotiated fare,3,3 to 7 miles,9998,797549.4,49946.61,9998
+2024,2,Small_group,5,Negotiated fare,4,7 to 15 miles,16980,1641618.14,181497.53,16980
+2024,2,Small_group,5,Negotiated fare,5,15 miles and up,17883,2416675.3,387199.91,17883
+2024,2,Small_group,5,Negotiated fare,6,Invalid,46273,3755772.07,0.0,0
+2024,2,Small_group,6,Group ride,2,1 to 3 miles,1,6.75,1.3,1
+2024,2,Small_group,6,Group ride,4,7 to 15 miles,1,4.0,8.6,1
+2024,2,Small_group,6,Group ride,6,Invalid,3,13.75,0.0,0
+2024,2,Small_group,99,Unknown,1,Under 1 mile,2,38.0,1.7,2
+2024,2,Small_group,99,Unknown,2,1 to 3 miles,4,65.0,9.52,4
+2024,2,Small_group,99,Unknown,3,3 to 7 miles,6,160.2,29.1,6
+2024,2,Small_group,99,Unknown,4,7 to 15 miles,2,79.94,16.7,2
+2024,2,Small_group,99,Unknown,6,Invalid,915,32230.29,0.0,0
+2024,3,Large_group,1,Standard rate,1,Under 1 mile,116713,1618816.78,81671.12,116713
+2024,3,Large_group,1,Standard rate,2,1 to 3 miles,273149,5686510.74,481864.06,273149
+2024,3,Large_group,1,Standard rate,3,3 to 7 miles,80452,2729791.05,345919.79,80452
+2024,3,Large_group,1,Standard rate,4,7 to 15 miles,35522,2258204.41,349342.44,35522
+2024,3,Large_group,1,Standard rate,5,15 miles and up,4821,457709.13,92392.86,4821
+2024,3,Large_group,1,Standard rate,6,Invalid,1861,23213.34,0.0,0
+2024,3,Large_group,2,JFK,1,Under 1 mile,184,14458.2,37.18,184
+2024,3,Large_group,2,JFK,2,1 to 3 miles,45,3955.69,88.96,45
+2024,3,Large_group,2,JFK,3,3 to 7 miles,66,5986.07,320.09,66
+2024,3,Large_group,2,JFK,4,7 to 15 miles,349,31643.32,4322.13,349
+2024,3,Large_group,2,JFK,5,15 miles and up,17132,1604516.24,322386.03,17132
+2024,3,Large_group,2,JFK,6,Invalid,173,13637.75,0.0,0
+2024,3,Large_group,3,Newark,1,Under 1 mile,49,1343.46,9.62,49
+2024,3,Large_group,3,Newark,2,1 to 3 miles,11,470.45,21.56,11
+2024,3,Large_group,3,Newark,3,3 to 7 miles,50,3068.39,237.39,50
+2024,3,Large_group,3,Newark,4,7 to 15 miles,343,36688.52,4532.17,343
+2024,3,Large_group,3,Newark,5,15 miles and up,1148,154546.73,22803.66,1148
+2024,3,Large_group,3,Newark,6,Invalid,61,2117.92,0.0,0
+2024,3,Large_group,4,Nassau or Westchester,2,1 to 3 miles,5,57.2,9.12,5
+2024,3,Large_group,4,Nassau or Westchester,3,3 to 7 miles,56,3086.58,317.39,56
+2024,3,Large_group,4,Nassau or Westchester,4,7 to 15 miles,329,23957.24,3566.37,329
+2024,3,Large_group,4,Nassau or Westchester,5,15 miles and up,747,128230.34,20079.96,747
+2024,3,Large_group,4,Nassau or Westchester,6,Invalid,6,1656.41,0.0,0
+2024,3,Large_group,5,Negotiated fare,1,Under 1 mile,235,11778.36,84.87,235
+2024,3,Large_group,5,Negotiated fare,2,1 to 3 miles,254,7130.87,428.39,254
+2024,3,Large_group,5,Negotiated fare,3,3 to 7 miles,140,7997.24,645.84,140
+2024,3,Large_group,5,Negotiated fare,4,7 to 15 miles,179,14874.98,1761.54,179
+2024,3,Large_group,5,Negotiated fare,5,15 miles and up,239,28404.53,4792.22,239
+2024,3,Large_group,5,Negotiated fare,6,Invalid,296,19420.21,0.0,0
+2024,3,Large_group,6,Group ride,6,Invalid,1,4.0,0.0,0
+2024,4,Unknown,-1,Unknown,1,Under 1 mile,393505,6347033.55,258440.24,393505
+2024,4,Unknown,-1,Unknown,2,1 to 3 miles,1837355,36441935.4,3505142.29,1837355
+2024,4,Unknown,-1,Unknown,3,3 to 7 miles,1116913,32950646.29,4969541.98,1116913
+2024,4,Unknown,-1,Unknown,4,7 to 15 miles,298674,13567214.25,2759567.24,298674
+2024,4,Unknown,-1,Unknown,5,15 miles and up,49426,4281597.36,912923.06,49426
+2024,4,Unknown,-1,Unknown,6,Invalid,266674,6756532.61,0.0,0
+2024,4,Unknown,1,Standard rate,1,Under 1 mile,93918,1278703.73,61062.93,93918
+2024,4,Unknown,1,Standard rate,2,1 to 3 miles,199085,4072305.02,338882.71,199085
+2024,4,Unknown,1,Standard rate,3,3 to 7 miles,53329,1787735.98,225432.04,53329
+2024,4,Unknown,1,Standard rate,4,7 to 15 miles,20422,1286070.34,199513.07,20422
+2024,4,Unknown,1,Standard rate,5,15 miles and up,2334,212636.49,44299.7,2334
+2024,4,Unknown,1,Standard rate,6,Invalid,11709,156753.23,0.0,0
+2024,4,Unknown,2,JFK,1,Under 1 mile,125,10505.17,37.94,125
+2024,4,Unknown,2,JFK,2,1 to 3 miles,51,4215.13,85.1,51
+2024,4,Unknown,2,JFK,3,3 to 7 miles,31,2603.99,145.3,31
+2024,4,Unknown,2,JFK,4,7 to 15 miles,257,23299.74,3239.5,257
+2024,4,Unknown,2,JFK,5,15 miles and up,6776,626118.78,125950.33,6776
+2024,4,Unknown,2,JFK,6,Invalid,526,43432.0,0.0,0
+2024,4,Unknown,3,Newark,1,Under 1 mile,44,1174.95,15.51,44
+2024,4,Unknown,3,Newark,2,1 to 3 miles,32,938.96,56.0,32
+2024,4,Unknown,3,Newark,3,3 to 7 miles,34,1965.84,159.9,34
+2024,4,Unknown,3,Newark,4,7 to 15 miles,111,11267.74,1434.5,111
+2024,4,Unknown,3,Newark,5,15 miles and up,680,90492.73,13281.9,680
+2024,4,Unknown,3,Newark,6,Invalid,219,6950.58,0.0,0
+2024,4,Unknown,4,Nassau or Westchester,1,Under 1 mile,14,160.25,4.0,14
+2024,4,Unknown,4,Nassau or Westchester,2,1 to 3 miles,12,261.96,23.2,12
+2024,4,Unknown,4,Nassau or Westchester,3,3 to 7 miles,21,828.1,125.2,21
+2024,4,Unknown,4,Nassau or Westchester,4,7 to 15 miles,161,10455.42,1713.6,161
+2024,4,Unknown,4,Nassau or Westchester,5,15 miles and up,232,35715.71,5679.7,232
+2024,4,Unknown,4,Nassau or Westchester,6,Invalid,30,179.9,0.0,0
+2024,4,Unknown,5,Negotiated fare,1,Under 1 mile,502,26219.04,133.87,502
+2024,4,Unknown,5,Negotiated fare,2,1 to 3 miles,212,8933.86,357.19,212
+2024,4,Unknown,5,Negotiated fare,3,3 to 7 miles,174,11813.47,810.96,174
+2024,4,Unknown,5,Negotiated fare,4,7 to 15 miles,220,19732.38,2439.35,220
+2024,4,Unknown,5,Negotiated fare,5,15 miles and up,345,42963.02,7817.38,345
+2024,4,Unknown,5,Negotiated fare,6,Invalid,2220,112711.8,0.0,0
+2024,4,Unknown,6,Group ride,1,Under 1 mile,1,1.5,0.1,1
+2024,4,Unknown,6,Group ride,2,1 to 3 miles,1,5.0,1.3,1
+2024,4,Unknown,6,Group ride,3,3 to 7 miles,1,1.5,3.2,1
+2024,4,Unknown,6,Group ride,6,Invalid,3,10.75,0.0,0
+2024,4,Unknown,99,Unknown,1,Under 1 mile,145,2462.88,94.9,145
+2024,4,Unknown,99,Unknown,2,1 to 3 miles,691,13625.29,1389.6,691
+2024,4,Unknown,99,Unknown,3,3 to 7 miles,1117,28835.0,5400.1,1117
+2024,4,Unknown,99,Unknown,4,7 to 15 miles,1861,73488.55,20160.6,1861
+2024,4,Unknown,99,Unknown,5,15 miles and up,1066,62911.54,20694.8,1066
+2024,4,Unknown,99,Unknown,6,Invalid,27,780.28,0.0,0
+2025,1,Single_passenger,1,Standard rate,1,Under 1 mile,6705742,98880465.18,4548950.03,6705742
+2025,1,Single_passenger,1,Standard rate,2,1 to 3 miles,13498031,292335813.81,23443477.79,13498031
+2025,1,Single_passenger,1,Standard rate,3,3 to 7 miles,3806378,131933271.62,16448385.85,3806378
+2025,1,Single_passenger,1,Standard rate,4,7 to 15 miles,1931150,122624478.48,18872614.53,1931150
+2025,1,Single_passenger,1,Standard rate,5,15 miles and up,262345,24993541.69,5004809.48,262345
+2025,1,Single_passenger,1,Standard rate,6,Invalid,184903,2450449.24,0.0,0
+2025,1,Single_passenger,2,JFK,1,Under 1 mile,13765,1093753.44,2071.83,13765
+2025,1,Single_passenger,2,JFK,2,1 to 3 miles,2866,250575.57,5554.4,2866
+2025,1,Single_passenger,2,JFK,3,3 to 7 miles,3884,347965.13,18915.79,3884
+2025,1,Single_passenger,2,JFK,4,7 to 15 miles,18979,1745558.13,233836.66,18979
+2025,1,Single_passenger,2,JFK,5,15 miles and up,709252,67222306.15,13022372.35,709252
+2025,1,Single_passenger,2,JFK,6,Invalid,18125,1475087.45,0.0,0
+2025,1,Single_passenger,3,Newark,1,Under 1 mile,4507,137448.15,1541.73,4507
+2025,1,Single_passenger,3,Newark,2,1 to 3 miles,3521,144361.02,6524.92,3521
+2025,1,Single_passenger,3,Newark,3,3 to 7 miles,5353,314807.41,27303.29,5353
+2025,1,Single_passenger,3,Newark,4,7 to 15 miles,25594,2358205.58,281694.13,25594
+2025,1,Single_passenger,3,Newark,5,15 miles and up,41794,5600688.55,808213.47,41794
+2025,1,Single_passenger,3,Newark,6,Invalid,4308,123853.13,0.0,0
+2025,1,Single_passenger,4,Nassau or Westchester,1,Under 1 mile,135,1469.92,66.02,135
+2025,1,Single_passenger,4,Nassau or Westchester,2,1 to 3 miles,233,6919.71,493.4,233
+2025,1,Single_passenger,4,Nassau or Westchester,3,3 to 7 miles,4749,254852.18,26302.05,4749
+2025,1,Single_passenger,4,Nassau or Westchester,4,7 to 15 miles,22692,1638650.03,239850.66,22692
+2025,1,Single_passenger,4,Nassau or Westchester,5,15 miles and up,53760,9494793.61,1441802.47,53760
+2025,1,Single_passenger,4,Nassau or Westchester,6,Invalid,276,59658.69,0.0,0
+2025,1,Single_passenger,5,Negotiated fare,1,Under 1 mile,36270,2839652.89,7100.95,36270
+2025,1,Single_passenger,5,Negotiated fare,2,1 to 3 miles,14790,823951.92,27926.32,14790
+2025,1,Single_passenger,5,Negotiated fare,3,3 to 7 miles,23394,1808624.08,118595.33,23394
+2025,1,Single_passenger,5,Negotiated fare,4,7 to 15 miles,48689,4543739.21,492608.78,48689
+2025,1,Single_passenger,5,Negotiated fare,5,15 miles and up,31060,4234682.77,664144.96,31060
+2025,1,Single_passenger,5,Negotiated fare,6,Invalid,97735,7222808.69,0.0,0
+2025,1,Single_passenger,6,Group ride,1,Under 1 mile,10,57.15,2.38,10
+2025,1,Single_passenger,6,Group ride,2,1 to 3 miles,2,11.25,4.13,2
+2025,1,Single_passenger,6,Group ride,3,3 to 7 miles,2,10.75,7.28,2
+2025,1,Single_passenger,6,Group ride,4,7 to 15 miles,2,9.5,19.1,2
+2025,1,Single_passenger,6,Group ride,6,Invalid,22,1774.21,0.0,0
+2025,1,Single_passenger,99,Unknown,1,Under 1 mile,19215,386999.46,11976.64,19215
+2025,1,Single_passenger,99,Unknown,2,1 to 3 miles,112907,2373629.05,229511.7,112907
+2025,1,Single_passenger,99,Unknown,3,3 to 7 miles,218742,6046396.8,1069747.26,218742
+2025,1,Single_passenger,99,Unknown,4,7 to 15 miles,331173,13789442.6,3498790.76,331173
+2025,1,Single_passenger,99,Unknown,5,15 miles and up,105585,6077336.75,1968522.92,105585
+2025,1,Single_passenger,99,Unknown,6,Invalid,13776,444767.83,0.0,0
+2025,2,Small_group,1,Standard rate,1,Under 1 mile,1453324,22061699.26,1001031.79,1453324
+2025,2,Small_group,1,Standard rate,2,1 to 3 miles,3158176,69323459.24,5525550.95,3158176
+2025,2,Small_group,1,Standard rate,3,3 to 7 miles,972928,34069629.14,4214233.89,972928
+2025,2,Small_group,1,Standard rate,4,7 to 15 miles,470119,30294491.84,4645449.05,470119
+2025,2,Small_group,1,Standard rate,5,15 miles and up,72674,6939309.24,1393433.21,72674
+2025,2,Small_group,1,Standard rate,6,Invalid,32754,508176.52,0.0,0
+2025,2,Small_group,2,JFK,1,Under 1 mile,7216,574906.03,1093.08,7216
+2025,2,Small_group,2,JFK,2,1 to 3 miles,1441,125432.71,2805.2,1441
+2025,2,Small_group,2,JFK,3,3 to 7 miles,1996,179307.19,9779.98,1996
+2025,2,Small_group,2,JFK,4,7 to 15 miles,11153,1019282.96,136327.77,11153
+2025,2,Small_group,2,JFK,5,15 miles and up,424378,39862829.71,7754227.04,424378
+2025,2,Small_group,2,JFK,6,Invalid,10918,880562.2,0.0,0
+2025,2,Small_group,3,Newark,1,Under 1 mile,2507,74090.71,679.79,2507
+2025,2,Small_group,3,Newark,2,1 to 3 miles,1804,75018.48,3338.4,1804
+2025,2,Small_group,3,Newark,3,3 to 7 miles,2542,147627.18,12715.38,2542
+2025,2,Small_group,3,Newark,4,7 to 15 miles,11248,1048167.71,124815.32,11248
+2025,2,Small_group,3,Newark,5,15 miles and up,25021,3335802.45,485046.43,25021
+2025,2,Small_group,3,Newark,6,Invalid,2968,87654.07,0.0,0
+2025,2,Small_group,4,Nassau or Westchester,1,Under 1 mile,29,470.9,15.54,29
+2025,2,Small_group,4,Nassau or Westchester,2,1 to 3 miles,73,2584.4,156.5,73
+2025,2,Small_group,4,Nassau or Westchester,3,3 to 7 miles,1689,92842.77,9330.11,1689
+2025,2,Small_group,4,Nassau or Westchester,4,7 to 15 miles,7550,554667.83,78539.94,7550
+2025,2,Small_group,4,Nassau or Westchester,5,15 miles and up,16078,2783170.41,421467.37,16078
+2025,2,Small_group,4,Nassau or Westchester,6,Invalid,44,9547.35,0.0,0
+2025,2,Small_group,5,Negotiated fare,1,Under 1 mile,25100,2138464.96,4191.57,25100
+2025,2,Small_group,5,Negotiated fare,2,1 to 3 miles,10063,642697.98,19543.91,10063
+2025,2,Small_group,5,Negotiated fare,3,3 to 7 miles,17743,1448590.9,91581.86,17743
+2025,2,Small_group,5,Negotiated fare,4,7 to 15 miles,37074,3571643.36,381810.06,37074
+2025,2,Small_group,5,Negotiated fare,5,15 miles and up,22809,2955336.28,460444.83,22809
+2025,2,Small_group,5,Negotiated fare,6,Invalid,51979,4324686.24,0.0,0
+2025,2,Small_group,6,Group ride,6,Invalid,1,7.0,0.0,0
+2025,2,Small_group,99,Unknown,1,Under 1 mile,2,20.5,0.81,2
+2025,2,Small_group,99,Unknown,2,1 to 3 miles,29,559.69,56.8,29
+2025,2,Small_group,99,Unknown,3,3 to 7 miles,45,1234.14,232.11,45
+2025,2,Small_group,99,Unknown,4,7 to 15 miles,47,1752.53,461.0,47
+2025,2,Small_group,99,Unknown,5,15 miles and up,7,393.7,118.8,7
+2025,2,Small_group,99,Unknown,6,Invalid,412,13385.76,0.0,0
+2025,3,Large_group,1,Standard rate,1,Under 1 mile,61965,882630.97,43358.57,61965
+2025,3,Large_group,1,Standard rate,2,1 to 3 miles,141377,2994226.83,249002.52,141377
+2025,3,Large_group,1,Standard rate,3,3 to 7 miles,40180,1373296.51,172309.07,40180
+2025,3,Large_group,1,Standard rate,4,7 to 15 miles,14648,909606.65,143241.98,14648
+2025,3,Large_group,1,Standard rate,5,15 miles and up,2082,196593.3,39844.77,2082
+2025,3,Large_group,1,Standard rate,6,Invalid,1127,14158.32,0.0,0
+2025,3,Large_group,2,JFK,1,Under 1 mile,102,7954.74,19.33,102
+2025,3,Large_group,2,JFK,2,1 to 3 miles,28,2361.89,52.54,28
+2025,3,Large_group,2,JFK,3,3 to 7 miles,33,2834.47,168.52,33
+2025,3,Large_group,2,JFK,4,7 to 15 miles,168,15051.77,1971.83,168
+2025,3,Large_group,2,JFK,5,15 miles and up,7825,734628.59,147023.72,7825
+2025,3,Large_group,2,JFK,6,Invalid,123,9850.62,0.0,0
+2025,3,Large_group,3,Newark,1,Under 1 mile,30,890.57,8.6,30
+2025,3,Large_group,3,Newark,2,1 to 3 miles,16,683.52,28.98,16
+2025,3,Large_group,3,Newark,3,3 to 7 miles,27,1700.69,139.41,27
+2025,3,Large_group,3,Newark,4,7 to 15 miles,203,20007.4,2410.04,203
+2025,3,Large_group,3,Newark,5,15 miles and up,394,53723.03,7882.23,394
+2025,3,Large_group,3,Newark,6,Invalid,37,1099.27,0.0,0
+2025,3,Large_group,4,Nassau or Westchester,2,1 to 3 miles,1,24.0,2.0,1
+2025,3,Large_group,4,Nassau or Westchester,3,3 to 7 miles,19,1183.04,107.43,19
+2025,3,Large_group,4,Nassau or Westchester,4,7 to 15 miles,174,12763.66,1843.53,174
+2025,3,Large_group,4,Nassau or Westchester,5,15 miles and up,334,58133.95,9232.83,334
+2025,3,Large_group,4,Nassau or Westchester,6,Invalid,3,70.24,0.0,0
+2025,3,Large_group,5,Negotiated fare,1,Under 1 mile,520,22256.45,214.94,520
+2025,3,Large_group,5,Negotiated fare,2,1 to 3 miles,313,11200.08,530.3,313
+2025,3,Large_group,5,Negotiated fare,3,3 to 7 miles,121,8087.21,570.5,121
+2025,3,Large_group,5,Negotiated fare,4,7 to 15 miles,78,7108.48,802.88,78
+2025,3,Large_group,5,Negotiated fare,5,15 miles and up,93,10628.86,1730.33,93
+2025,3,Large_group,5,Negotiated fare,6,Invalid,317,19096.65,0.0,0
+2025,4,Unknown,-1,Unknown,1,Under 1 mile,859480,15778521.45,494364.21,859480
+2025,4,Unknown,-1,Unknown,2,1 to 3 miles,3929031,79174383.41,7547694.43,3929031
+2025,4,Unknown,-1,Unknown,3,3 to 7 miles,2892832,84456610.98,13136022.53,2892832
+2025,4,Unknown,-1,Unknown,4,7 to 15 miles,1040672,44285096.57,9844202.72,1040672
+2025,4,Unknown,-1,Unknown,5,15 miles and up,125837,9134901.23,2381320.34,125837
+2025,4,Unknown,-1,Unknown,6,Invalid,714896,19577047.78,0.0,0
+2025,4,Unknown,1,Standard rate,1,Under 1 mile,63194,897510.4,41038.48,63194
+2025,4,Unknown,1,Standard rate,2,1 to 3 miles,130976,2767618.28,223311.86,130976
+2025,4,Unknown,1,Standard rate,3,3 to 7 miles,34910,1202411.75,148158.4,34910
+2025,4,Unknown,1,Standard rate,4,7 to 15 miles,12744,815336.74,124928.9,12744
+2025,4,Unknown,1,Standard rate,5,15 miles and up,1397,132788.88,26715.79,1397
+2025,4,Unknown,1,Standard rate,6,Invalid,5135,55218.35,0.0,0
+2025,4,Unknown,2,JFK,1,Under 1 mile,122,10528.58,34.29,122
+2025,4,Unknown,2,JFK,2,1 to 3 miles,30,2606.3,53.08,30
+2025,4,Unknown,2,JFK,3,3 to 7 miles,37,3636.62,179.4,37
+2025,4,Unknown,2,JFK,4,7 to 15 miles,168,16326.78,1938.11,168
+2025,4,Unknown,2,JFK,5,15 miles and up,3876,361484.55,71579.81,3876
+2025,4,Unknown,2,JFK,6,Invalid,448,37342.93,0.0,0
+2025,4,Unknown,3,Newark,1,Under 1 mile,170,5341.21,72.07,170
+2025,4,Unknown,3,Newark,2,1 to 3 miles,148,5887.22,258.47,148
+2025,4,Unknown,3,Newark,3,3 to 7 miles,61,3315.89,284.7,61
+2025,4,Unknown,3,Newark,4,7 to 15 miles,98,9664.65,1208.13,98
+2025,4,Unknown,3,Newark,5,15 miles and up,371,49710.54,7289.56,371
+2025,4,Unknown,3,Newark,6,Invalid,229,6314.74,0.0,0
+2025,4,Unknown,4,Nassau or Westchester,1,Under 1 mile,9,82.85,3.7,9
+2025,4,Unknown,4,Nassau or Westchester,2,1 to 3 miles,9,148.86,13.8,9
+2025,4,Unknown,4,Nassau or Westchester,3,3 to 7 miles,18,794.0,106.59,18
+2025,4,Unknown,4,Nassau or Westchester,4,7 to 15 miles,117,7845.28,1253.17,117
+2025,4,Unknown,4,Nassau or Westchester,5,15 miles and up,182,28836.57,4493.54,182
+2025,4,Unknown,4,Nassau or Westchester,6,Invalid,36,963.75,0.0,0
+2025,4,Unknown,5,Negotiated fare,1,Under 1 mile,422,20867.89,137.74,422
+2025,4,Unknown,5,Negotiated fare,2,1 to 3 miles,192,9266.41,332.65,192
+2025,4,Unknown,5,Negotiated fare,3,3 to 7 miles,165,10385.17,775.69,165
+2025,4,Unknown,5,Negotiated fare,4,7 to 15 miles,183,16247.18,1984.75,183
+2025,4,Unknown,5,Negotiated fare,5,15 miles and up,396,48972.23,8501.54,396
+2025,4,Unknown,5,Negotiated fare,6,Invalid,1671,76530.14,0.0,0
+2025,4,Unknown,6,Group ride,1,Under 1 mile,1,4.0,0.1,1
+2025,4,Unknown,6,Group ride,2,1 to 3 miles,1,5.75,1.8,1
+2025,4,Unknown,6,Group ride,3,3 to 7 miles,1,5.75,5.7,1
+2025,4,Unknown,6,Group ride,6,Invalid,5,671.35,0.0,0
+2025,4,Unknown,99,Unknown,2,1 to 3 miles,3,57.4,5.7,3
+2025,4,Unknown,99,Unknown,3,3 to 7 miles,1,23.0,3.8,1
+2025,4,Unknown,99,Unknown,4,7 to 15 miles,5,200.28,52.5,5
+2025,4,Unknown,99,Unknown,5,15 miles and up,2,125.94,31.0,2
+2025,4,Unknown,99,Unknown,6,Invalid,14,329.18,0.0,0

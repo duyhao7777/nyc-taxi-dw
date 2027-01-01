@@ -1,0 +1,21 @@
+route_rank,pu_location_id,pu_borough,pu_zone,do_location_id,do_borough,do_zone,trips,revenue_usd
+1,237,Manhattan,Upper East Side South,236,Manhattan,Upper East Side North,568513,8976581.65
+2,236,Manhattan,Upper East Side North,237,Manhattan,Upper East Side South,488171,7898579.84
+3,237,Manhattan,Upper East Side South,237,Manhattan,Upper East Side South,395111,5787282.3
+4,236,Manhattan,Upper East Side North,236,Manhattan,Upper East Side North,374665,5162787.49
+5,161,Manhattan,Midtown Center,237,Manhattan,Upper East Side South,267714,4850937.41
+6,237,Manhattan,Upper East Side South,161,Manhattan,Midtown Center,243316,4408380.71
+7,161,Manhattan,Midtown Center,236,Manhattan,Upper East Side North,219920,5027492.03
+8,237,Manhattan,Upper East Side South,162,Manhattan,Midtown East,208622,3550468.04
+9,142,Manhattan,Lincoln Square East,239,Manhattan,Upper West Side South,205133,3096722.15
+10,239,Manhattan,Upper West Side South,142,Manhattan,Lincoln Square East,201889,2957499.72
+11,239,Manhattan,Upper West Side South,238,Manhattan,Upper West Side North,196950,2737092.33
+12,236,Manhattan,Upper East Side North,161,Manhattan,Midtown Center,187309,4265483.58
+13,141,Manhattan,Lenox Hill West,236,Manhattan,Upper East Side North,183622,2893244.39
+14,186,Manhattan,Penn Station/Madison Sq West,230,Manhattan,Times Sq/Theatre District,176088,3752438.08
+15,132,Queens,JFK Airport,132,Queens,JFK Airport,173895,8478780.26
+16,132,Queens,JFK Airport,230,Manhattan,Times Sq/Theatre District,173740,16541479.45
+17,162,Manhattan,Midtown East,237,Manhattan,Upper East Side South,170393,2979774.51
+18,236,Manhattan,Upper East Side North,141,Manhattan,Lenox Hill West,170222,2835958.72
+19,132,Queens,JFK Airport,265,N/A,Outside of NYC,170128,21994100.58
+20,237,Manhattan,Upper East Side South,141,Manhattan,Lenox Hill West,168957,2475752.44

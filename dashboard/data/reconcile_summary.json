@@ -1,0 +1,19 @@
+{
+  "loaded_periods": 24,
+  "min_period": "2024-01",
+  "max_period": "2025-12",
+  "fact_trips": 85743992,
+  "staging_trips": 85743992,
+  "rejected_rows": 4148330,
+  "source_rows_total": 89892322,
+  "fact_revenue_usd": 2472955364.07,
+  "staging_revenue_usd": 2472955364.07,
+  "reconcile_status": "PASS",
+  "valid_passengers": 94866523,
+  "unknown_pax_trips": 14181581,
+  "invalid_dist_trips": 1852642,
+  "avg_rev_per_trip": 28.84,
+  "tip_rate_card_pct": 21.88,
+  "avg_speed_mph": 11.78,
+  "generated_at": "2026-12-31 17:57:26"
+}

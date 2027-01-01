@@ -1,0 +1,101 @@
+year_num,pu_location_id,pu_borough,pu_zone,do_location_id,do_borough,do_zone,trips,revenue_usd,route_rank
+2024,237,Manhattan,Upper East Side South,236,Manhattan,Upper East Side North,276930,4356803.52,1
+2024,236,Manhattan,Upper East Side North,237,Manhattan,Upper East Side South,239081,3862387.79,2
+2024,237,Manhattan,Upper East Side South,237,Manhattan,Upper East Side South,191127,2773507.1,3
+2024,236,Manhattan,Upper East Side North,236,Manhattan,Upper East Side North,186650,2563907.91,4
+2024,161,Manhattan,Midtown Center,237,Manhattan,Upper East Side South,130151,2274917.77,5
+2024,237,Manhattan,Upper East Side South,161,Manhattan,Midtown Center,115511,2040809.0,6
+2024,161,Manhattan,Midtown Center,236,Manhattan,Upper East Side North,108648,2419277.19,7
+2024,237,Manhattan,Upper East Side South,162,Manhattan,Midtown East,106084,1760793.53,8
+2024,239,Manhattan,Upper West Side South,142,Manhattan,Lincoln Square East,104307,1522569.41,9
+2024,142,Manhattan,Lincoln Square East,239,Manhattan,Upper West Side South,103861,1556752.22,10
+2024,239,Manhattan,Upper West Side South,238,Manhattan,Upper West Side North,98725,1370610.14,11
+2024,132,Queens,JFK Airport,230,Manhattan,Times Sq/Theatre District,91226,8620117.96,12
+2024,236,Manhattan,Upper East Side North,161,Manhattan,Midtown Center,90552,2031400.38,13
+2024,141,Manhattan,Lenox Hill West,236,Manhattan,Upper East Side North,90499,1426509.33,14
+2024,132,Queens,JFK Airport,132,Queens,JFK Airport,85615,3944104.08,15
+2024,186,Manhattan,Penn Station/Madison Sq West,230,Manhattan,Times Sq/Theatre District,84440,1782686.78,16
+2024,238,Manhattan,Upper West Side North,239,Manhattan,Upper West Side South,84288,1157436.24,17
+2024,162,Manhattan,Midtown East,237,Manhattan,Upper East Side South,84102,1435383.77,18
+2024,236,Manhattan,Upper East Side North,141,Manhattan,Lenox Hill West,83514,1389044.6,19
+2024,237,Manhattan,Upper East Side South,141,Manhattan,Lenox Hill West,81725,1189931.86,20
+2024,138,Queens,LaGuardia Airport,230,Manhattan,Times Sq/Theatre District,81280,6472650.94,21
+2024,236,Manhattan,Upper East Side North,239,Manhattan,Upper West Side South,80131,1421647.52,22
+2024,142,Manhattan,Lincoln Square East,238,Manhattan,Upper West Side North,79117,1373876.15,23
+2024,161,Manhattan,Midtown Center,161,Manhattan,Midtown Center,78829,1451720.92,24
+2024,263,Manhattan,Yorkville West,236,Manhattan,Upper East Side North,76804,1024892.55,25
+2024,142,Manhattan,Lincoln Square East,237,Manhattan,Upper East Side South,76297,1382920.52,26
+2024,161,Manhattan,Midtown Center,234,Manhattan,Union Sq,75536,1485366.24,27
+2024,237,Manhattan,Upper East Side South,142,Manhattan,Lincoln Square East,75374,1387921.47,28
+2024,161,Manhattan,Midtown Center,164,Manhattan,Midtown South,75239,1290582.63,29
+2024,236,Manhattan,Upper East Side North,162,Manhattan,Midtown East,75171,1581395.52,30
+2024,239,Manhattan,Upper West Side South,236,Manhattan,Upper East Side North,75139,1359250.03,31
+2024,237,Manhattan,Upper East Side South,263,Manhattan,Yorkville West,74731,1224430.33,32
+2024,186,Manhattan,Penn Station/Madison Sq West,161,Manhattan,Midtown Center,74391,1584615.25,33
+2024,141,Manhattan,Lenox Hill West,237,Manhattan,Upper East Side South,73521,1058348.54,34
+2024,236,Manhattan,Upper East Side North,238,Manhattan,Upper West Side North,72670,1279429.67,35
+2024,142,Manhattan,Lincoln Square East,236,Manhattan,Upper East Side North,71611,1535436.95,36
+2024,48,Manhattan,Clinton East,68,Manhattan,East Chelsea,71523,1149321.23,37
+2024,239,Manhattan,Upper West Side South,239,Manhattan,Upper West Side South,70650,1064618.76,38
+2024,263,Manhattan,Yorkville West,141,Manhattan,Lenox Hill West,70605,1009337.41,39
+2024,162,Manhattan,Midtown East,236,Manhattan,Upper East Side North,70456,1512172.48,40
+2024,140,Manhattan,Lenox Hill East,236,Manhattan,Upper East Side North,70016,1226178.12,41
+2024,262,Manhattan,Yorkville East,236,Manhattan,Upper East Side North,69878,1019607.43,42
+2024,163,Manhattan,Midtown North,236,Manhattan,Upper East Side North,68698,1409915.39,43
+2024,236,Manhattan,Upper East Side North,142,Manhattan,Lincoln Square East,68665,1440404.16,44
+2024,230,Manhattan,Times Sq/Theatre District,186,Manhattan,Penn Station/Madison Sq West,67616,1196433.79,45
+2024,163,Manhattan,Midtown North,237,Manhattan,Upper East Side South,67604,1111969.69,46
+2024,107,Manhattan,Gramercy,170,Manhattan,Murray Hill,66906,1043401.66,47
+2024,237,Manhattan,Upper East Side South,140,Manhattan,Lenox Hill East,66874,1052486.6,48
+2024,234,Manhattan,Union Sq,170,Manhattan,Murray Hill,66606,1109353.88,49
+2024,236,Manhattan,Upper East Side North,263,Manhattan,Yorkville West,65569,901850.29,50
+2025,237,Manhattan,Upper East Side South,236,Manhattan,Upper East Side North,291583,4619778.13,1
+2025,236,Manhattan,Upper East Side North,237,Manhattan,Upper East Side South,249090,4036192.05,2
+2025,237,Manhattan,Upper East Side South,237,Manhattan,Upper East Side South,203984,3013775.2,3
+2025,236,Manhattan,Upper East Side North,236,Manhattan,Upper East Side North,188015,2598879.58,4
+2025,161,Manhattan,Midtown Center,237,Manhattan,Upper East Side South,137563,2576019.64,5
+2025,237,Manhattan,Upper East Side South,161,Manhattan,Midtown Center,127805,2367571.71,6
+2025,161,Manhattan,Midtown Center,236,Manhattan,Upper East Side North,111272,2608214.84,7
+2025,237,Manhattan,Upper East Side South,162,Manhattan,Midtown East,102538,1789674.51,8
+2025,142,Manhattan,Lincoln Square East,239,Manhattan,Upper West Side South,101272,1539969.93,9
+2025,239,Manhattan,Upper West Side South,238,Manhattan,Upper West Side North,98225,1366482.19,10
+2025,239,Manhattan,Upper West Side South,142,Manhattan,Lincoln Square East,97582,1434930.31,11
+2025,236,Manhattan,Upper East Side North,161,Manhattan,Midtown Center,96757,2234083.2,12
+2025,141,Manhattan,Lenox Hill West,236,Manhattan,Upper East Side North,93123,1466735.06,13
+2025,186,Manhattan,Penn Station/Madison Sq West,230,Manhattan,Times Sq/Theatre District,91648,1969751.3,14
+2025,132,Queens,JFK Airport,132,Queens,JFK Airport,88280,4534676.18,15
+2025,237,Manhattan,Upper East Side South,141,Manhattan,Lenox Hill West,87232,1285820.58,16
+2025,236,Manhattan,Upper East Side North,141,Manhattan,Lenox Hill West,86708,1446914.12,17
+2025,162,Manhattan,Midtown East,237,Manhattan,Upper East Side South,86291,1544390.74,18
+2025,238,Manhattan,Upper West Side North,239,Manhattan,Upper West Side South,83727,1156141.86,19
+2025,161,Manhattan,Midtown Center,161,Manhattan,Midtown Center,83621,1618475.73,20
+2025,132,Queens,JFK Airport,230,Manhattan,Times Sq/Theatre District,82514,7921361.49,21
+2025,236,Manhattan,Upper East Side North,239,Manhattan,Upper West Side South,81415,1449763.43,22
+2025,161,Manhattan,Midtown Center,234,Manhattan,Union Sq,80575,1689625.36,23
+2025,237,Manhattan,Upper East Side South,142,Manhattan,Lincoln Square East,79815,1497208.36,24
+2025,142,Manhattan,Lincoln Square East,237,Manhattan,Upper East Side South,79720,1452403.47,25
+2025,186,Manhattan,Penn Station/Madison Sq West,161,Manhattan,Midtown Center,78756,1731315.9,26
+2025,237,Manhattan,Upper East Side South,263,Manhattan,Yorkville West,78712,1293536.11,27
+2025,141,Manhattan,Lenox Hill West,237,Manhattan,Upper East Side South,77177,1129405.25,28
+2025,142,Manhattan,Lincoln Square East,238,Manhattan,Upper West Side North,76845,1345661.07,29
+2025,239,Manhattan,Upper West Side South,236,Manhattan,Upper East Side North,76070,1387258.1,30
+2025,263,Manhattan,Yorkville West,236,Manhattan,Upper East Side North,75907,1022011.48,31
+2025,138,Queens,LaGuardia Airport,230,Manhattan,Times Sq/Theatre District,75237,6057110.16,32
+2025,161,Manhattan,Midtown Center,164,Manhattan,Midtown South,75133,1385473.49,33
+2025,142,Manhattan,Lincoln Square East,236,Manhattan,Upper East Side North,73815,1594756.88,34
+2025,140,Manhattan,Lenox Hill East,236,Manhattan,Upper East Side North,73372,1294907.85,35
+2025,236,Manhattan,Upper East Side North,162,Manhattan,Midtown East,72671,1575825.92,36
+2025,236,Manhattan,Upper East Side North,238,Manhattan,Upper West Side North,72220,1280548.43,37
+2025,163,Manhattan,Midtown North,237,Manhattan,Upper East Side South,72151,1263279.57,38
+2025,162,Manhattan,Midtown East,236,Manhattan,Upper East Side North,71898,1592704.07,39
+2025,236,Manhattan,Upper East Side North,142,Manhattan,Lincoln Square East,71427,1509337.49,40
+2025,230,Manhattan,Times Sq/Theatre District,186,Manhattan,Penn Station/Madison Sq West,71367,1342423.03,41
+2025,48,Manhattan,Clinton East,68,Manhattan,East Chelsea,70822,1186403.89,42
+2025,237,Manhattan,Upper East Side South,140,Manhattan,Lenox Hill East,70230,1120750.19,43
+2025,262,Manhattan,Yorkville East,236,Manhattan,Upper East Side North,69393,1025361.12,44
+2025,263,Manhattan,Yorkville West,141,Manhattan,Lenox Hill West,69023,985425.74,45
+2025,239,Manhattan,Upper West Side South,239,Manhattan,Upper West Side South,68748,1054879.66,46
+2025,234,Manhattan,Union Sq,170,Manhattan,Murray Hill,68683,1216124.43,47
+2025,186,Manhattan,Penn Station/Madison Sq West,170,Manhattan,Murray Hill,68647,1335956.97,48
+2025,163,Manhattan,Midtown North,236,Manhattan,Upper East Side North,68182,1473358.82,49
+2025,186,Manhattan,Penn Station/Madison Sq West,234,Manhattan,Union Sq,67702,1110661.59,50
